@@ -4,33 +4,59 @@
     "name": "Grecia",
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/grecia/grecia_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/grecia/grecia1.jpeg"
+    "hoverImageUrl": "/assets/images/catalogo/grecia/grecia1.jpeg",
+    "description": "Cartera de tejido calado con asa combinada y detalles de cadena.",
+    "price": 180
+  },
+  {
+    "id": "bag-nerea",
+    "name": "Nerea",
+    "category": "Carteras",
+    "imageUrl": "/assets/images/catalogo/nerea/nerea_portada.jpeg",
+    "hoverImageUrl": "/assets/images/catalogo/nerea/nerea1.jpeg",
+    "description": "Cartera de tejido bicolor con asa corta y adornos de inspiración marina.",
+    "price": 180
   },
   {
     "id": "bag-niki",
     "name": "Niki",
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/niki/niki_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/niki/niki1.jpg"
+    "hoverImageUrl": "/assets/images/catalogo/niki/niki1.jpg",
+    "description": "Cartera con asas redondas, correa larga y flecos laterales. Disponible en tamaños Baby y Mid.",
+    "priceOptions": [
+      {
+        "label": "Baby Niki",
+        "price": 130
+      },
+      {
+        "label": "Mid Niki",
+        "price": 170
+      }
+    ]
   },
   {
     "id": "bag-nina",
     "name": "Nina",
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/nina/nina_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/nina/nina1.jpeg"
+    "hoverImageUrl": "/assets/images/catalogo/nina/nina1.jpeg",
+    "description": "Cartera de forma curva con tejido texturizado y correa ancha.",
+    "price": 190
   },
   {
     "id": "bag-paula",
     "name": "Paula",
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/paula/paula_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/paula/paula1.jpeg"
+    "hoverImageUrl": "/assets/images/catalogo/paula/paula1.jpeg",
+    "description": "Cartera de mano con asas circulares rígidas y tejido en relieve.",
+    "price": 210
   },
   {
     "id": "bag-001",
-    "name": "Petunia Bag",
-    "description": "Cartera hecha a mano con trapillo.",
+    "name": "Petunia",
+    "description": "Cartera tejida con asa corta, combinación de colores y flecos laterales.",
     "price": 200,
     "category": "Carteras",
     "material": "Trapillo",
@@ -41,8 +67,8 @@
   },
   {
     "id": "bag-002",
-    "name": "Valentine Bag",
-    "description": "Cartera hecha a mano con trapillo.",
+    "name": "Valentine",
+    "description": "Cartera de diseño redondeado con tejido en relieve y correa larga.",
     "price": 240,
     "category": "Carteras",
     "material": "Trapillo",
@@ -56,19 +82,25 @@
     "name": "Vicky",
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/vicky/vicky_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/vicky/vicky1.jpeg"
+    "hoverImageUrl": "/assets/images/catalogo/vicky/vicky1.jpeg",
+    "description": "Cartera de tejido calado con solapa y asa larga.",
+    "price": 200
   },
   {
     "id": "accessory-organizadores",
     "name": "Organizadores",
     "category": "Accesorios",
     "imageUrl": "/assets/images/catalogo/accesorios/organizadores_portada.jpeg",
-    "hoverImageUrl": "/assets/images/catalogo/accesorios/organizadores1.jpeg"
+    "hoverImageUrl": "/assets/images/catalogo/accesorios/organizadores1.jpeg",
+    "description": "Organizadores tejidos en forma de corazón para ordenar pequeños objetos.",
+    "price": 110
   },
   {
     "id": "accessory-portagafas",
     "name": "Portagafas",
     "category": "Accesorios",
-    "imageUrl": "/assets/images/catalogo/accesorios/portagafas.jpeg"
+    "imageUrl": "/assets/images/catalogo/accesorios/portagafas.jpeg",
+    "description": "Estuche tejido para gafas con solapa y detalle de cadena.",
+    "price": 50
   }
 ]

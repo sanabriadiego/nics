@@ -16,7 +16,7 @@
   } @else {
     <div class="products-grid">
       @for (product of store.products(); track product.id) {
-        <app-product-card [product]="product" />
+        <app-product-card [product]="product" [showStock]="true" />
       }
     </div>
   }

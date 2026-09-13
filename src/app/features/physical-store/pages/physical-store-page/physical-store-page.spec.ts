@@ -11,7 +11,7 @@ describe('PhysicalStorePageComponent', () => {
   const url = '/assets/data/physical-store-products.json';
   const products: Product[] = [
     { id: 'store-siena-rainbow', name: 'Siena Rainbow', category: 'Carteras', imageUrl: '/siena.jpeg' },
-    { id: 'store-petunia-multicolor', name: 'Petunia Multicolor', category: 'Carteras', imageUrl: '/petunia.jpeg', hoverImageUrl: '/petunia1.jpeg' }
+    { id: 'store-paula-multicolor', name: 'Paula Multicolor', category: 'Carteras', imageUrl: '/paula.jpeg', hoverImageUrl: '/paula1.jpeg' }
   ];
   let http: HttpTestingController;
 
@@ -37,7 +37,7 @@ describe('PhysicalStorePageComponent', () => {
     fixture.detectChanges();
     const cards = fixture.nativeElement.querySelectorAll('app-product-card');
     expect(cards.length).toBe(2);
-    expect(cards[0].textContent).toContain('Petunia Multicolor');
+    expect(cards[0].textContent).toContain('Paula Multicolor');
     expect(cards[1].textContent).toContain('Siena Rainbow');
     expect(fixture.nativeElement.querySelector('.product-card__footer')).toBeNull();
     expect(fixture.nativeElement.querySelector('.product-card__description')).toBeNull();
@@ -72,6 +72,19 @@ describe('PhysicalStorePageComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('No hay productos disponibles');
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('.store-location')).not.toBeNull();
+  });
+
+  it('enables stock display only for defined physical-store quantities', () => {
+    const fixture = render();
+    http.expectOne(url).flush([
+      { ...products[0], stock: 0, price: 150 },
+      { ...products[1], price: 200 }
+    ]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.product-card__stock').length).toBe(1);
+    expect(fixture.nativeElement.querySelector('.product-card__stock').textContent).toContain('Stock: 0');
+    expect(fixture.nativeElement.textContent).toContain('200 Bs');
+    expect(fixture.nativeElement.textContent).toContain('150 Bs');
   });
 
   it('loads the direct route with a page-scoped store and only its own JSON', async () => {

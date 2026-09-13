@@ -5,6 +5,7 @@ export interface Product {
   name: string;
   description?: string;
   price?: number;
+  priceOptions?: { label: string; price: number }[];
   imageUrl: string;
   hoverImageUrl?: string;
   category: ProductCategory;

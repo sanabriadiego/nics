@@ -20,10 +20,6 @@
   </div>
 
   <div class="product-card__content">
-    <span class="product-card__category">
-      {{ product().category }}
-    </span>
-
     <h3 class="product-card__title">
       {{ product().name }}
     </h3>
@@ -34,15 +30,21 @@
       </p>
     }
 
-    @if (product().price !== undefined || product().stock !== undefined) {
+    @if (product().priceOptions?.length || product().price !== undefined || (showStock() && product().stock !== undefined)) {
       <div class="product-card__footer">
-        @if (product().price !== undefined) {
+        @if (product().priceOptions?.length) {
+          <div class="product-card__price-options">
+            @for (option of product().priceOptions; track option.label) {
+              <strong class="product-card__price">{{ option.label }}: {{ option.price }} Bs</strong>
+            }
+          </div>
+        } @else if (product().price !== undefined) {
           <strong class="product-card__price">
             {{ product().price }} Bs
           </strong>
         }
 
-        @if (product().stock !== undefined) {
+        @if (showStock() && product().stock !== undefined) {
           <span class="product-card__stock">
             Stock: {{ product().stock }}
           </span>

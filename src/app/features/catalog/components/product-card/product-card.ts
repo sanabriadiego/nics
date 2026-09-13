@@ -10,5 +10,6 @@ import { Product } from '../../models/product';
 })
 export class ProductCardComponent {
   product = input.required<Product>();
+  showStock = input(false);
   readonly loadedHoverUrl = signal<string | null>(null);
 }

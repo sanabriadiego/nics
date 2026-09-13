@@ -1,16 +1,20 @@
 [
   {
-    "id": "store-petunia-multicolor",
-    "name": "Petunia Multicolor",
+    "id": "store-paula-multicolor",
+    "name": "Paula Multicolor",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/petunia_multicolor/petunia_multi_portada.jpeg",
-    "hoverImageUrl": "/assets/images/tienda_fisica/petunia_multicolor/petunia_multi1.jpeg"
+    "imageUrl": "/assets/images/tienda_fisica/paula_multicolor/paula_multi_portada.jpeg",
+    "hoverImageUrl": "/assets/images/tienda_fisica/paula_multicolor/paula_multi1.jpeg",
+    "price": 200,
+    "description": "Cartera de mano con tejido multicolor en relieve y asas circulares rígidas."
   },
   {
     "id": "store-siena-rainbow",
     "name": "Siena Rainbow",
     "category": "Carteras",
     "imageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow_portada.jpeg",
-    "hoverImageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow1.jpeg"
+    "hoverImageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow1.jpeg",
+    "price": 150,
+    "description": "Cartera de franjas multicolores con asa larga y detalles colgantes."
   }
 ]
