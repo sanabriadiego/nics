@@ -24,6 +24,12 @@ export const routes: Routes = [
         pathMatch: 'full'
     },
     {
+        path: 'tienda-fisica',
+        loadComponent: () =>
+        import('./features/physical-store/pages/physical-store-page/physical-store-page')
+            .then(m => m.PhysicalStorePageComponent)
+    },
+    {
         path: 'contact',
         loadComponent: () =>
         import('./features/contact/pages/contact-page/contact-page')

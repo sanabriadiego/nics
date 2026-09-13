@@ -1,0 +1,38 @@
+<header class="store-header">
+  <h1>Tienda física</h1>
+  <p>Descubre los productos disponibles para ver y comprar presencialmente en Al Estilo Gaby</p>
+</header>
+
+<section aria-label="Productos disponibles en tienda" [attr.aria-busy]="store.loading()">
+  @if (store.loading()) {
+    <div class="page-state" role="status">Cargando productos...</div>
+  } @else if (store.error()) {
+    <div class="page-state page-state--error" role="alert">
+      <p>{{ store.error() }}</p>
+      <button type="button" (click)="store.retry()">Reintentar</button>
+    </div>
+  } @else if (store.products().length === 0) {
+    <div class="page-state" role="status">No hay productos disponibles en tienda por el momento.</div>
+  } @else {
+    <div class="products-grid">
+      @for (product of store.products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>
+
+<section class="store-location" aria-labelledby="store-location-title">
+  <div class="store-location__header">
+    <h2 id="store-location-title">Encuéntranos en Al Estilo Gaby</h2>
+    <a class="directions" href="https://maps.app.goo.gl/Auw7qbsYgDVBFMmVA"
+      target="_blank" rel="noopener noreferrer">Cómo llegar<span class="sr-only"> (abre en otra pestaña)</span></a>
+  </div>
+  <iframe
+    title="Ubicación de Al Estilo Gaby en Google Maps"
+    src="https://maps.google.com/maps?q=-17.8008682,-63.1693207&amp;z=17&amp;output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen>
+  </iframe>
+</section>

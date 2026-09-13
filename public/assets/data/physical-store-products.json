@@ -1,0 +1,16 @@
+[
+  {
+    "id": "store-petunia-multicolor",
+    "name": "Petunia Multicolor",
+    "category": "Carteras",
+    "imageUrl": "/assets/images/tienda_fisica/petunia_multicolor/petunia_multi_portada.jpeg",
+    "hoverImageUrl": "/assets/images/tienda_fisica/petunia_multicolor/petunia_multi1.jpeg"
+  },
+  {
+    "id": "store-siena-rainbow",
+    "name": "Siena Rainbow",
+    "category": "Carteras",
+    "imageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow_portada.jpeg",
+    "hoverImageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow1.jpeg"
+  }
+]
