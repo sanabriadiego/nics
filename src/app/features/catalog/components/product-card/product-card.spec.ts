@@ -34,12 +34,17 @@ describe('ProductCardComponent', () => {
     fixture.detectChanges();
     expect(wrapper.classList.contains('product-card__image-wrapper--ready')).toBe(false);
   });
-  it('keeps one image without an alternate and emits favorite IDs', () => {
+  it('keeps a single image without an alternate out of the tab order', () => {
     const fixture = render({ ...product, hoverImageUrl: undefined });
     expect(fixture.nativeElement.querySelectorAll('img').length).toBe(1);
-    const listener = vi.fn();
-    fixture.componentInstance.favorite.subscribe(listener);
-    fixture.nativeElement.querySelector('button').click();
-    expect(listener).toHaveBeenCalledWith('bag-grecia');
+    expect(fixture.nativeElement.querySelector('.product-card__image-wrapper').hasAttribute('tabindex')).toBe(false);
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
+  });
+  it('makes alternative previews focusable and labels them', () => {
+    const fixture = render();
+    const wrapper: HTMLElement = fixture.nativeElement.querySelector('.product-card__image-wrapper');
+    expect(wrapper.tabIndex).toBe(0);
+    expect(wrapper.getAttribute('aria-label')).toContain('Grecia');
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
 });

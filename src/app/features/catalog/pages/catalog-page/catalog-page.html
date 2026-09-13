@@ -34,8 +34,6 @@
   @for (product of productStore.filteredProducts(); track product.id) {
     <app-product-card
       [product]="product"
-      [isFavorite]="favoriteStore.isFavorite(product.id)"
-      (favorite)="toggleFavorite($event)"
     />
   }
 </section>

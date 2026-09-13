@@ -13,7 +13,6 @@ describe('CatalogPageComponent', () => {
     { id: 'accessory-portagafas', name: 'Portagafas', category: 'Accesorios', imageUrl: '/portagafas.jpeg' }
   ]));
   beforeEach(() => {
-    localStorage.clear();
     getProducts.mockClear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), { provide: ProductRepository, useValue: { getProducts } }]
@@ -42,5 +41,11 @@ describe('CatalogPageComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('No se pudieron cargar');
     expect(fixture.nativeElement.textContent).not.toContain('No se encontraron');
+  });
+  it('redirects the removed favorites page to catalog', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/favorites', CatalogPageComponent);
+    expect(TestBed.inject(Router).url).toBe('/catalog');
+    expect(harness.routeNativeElement!.querySelector('app-product-card button')).toBeNull();
   });
 });

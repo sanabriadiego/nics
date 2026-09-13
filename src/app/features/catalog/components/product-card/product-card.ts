@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { Product } from '../../models/product';
 
 @Component({
@@ -10,12 +10,5 @@ import { Product } from '../../models/product';
 })
 export class ProductCardComponent {
   product = input.required<Product>();
-  isFavorite = input<boolean>(false);
-
-  favorite = output<string>();
   readonly loadedHoverUrl = signal<string | null>(null);
-
-  onToggleFavorite(): void {
-    this.favorite.emit(this.product().id);
-  }
 }

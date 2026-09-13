@@ -1,5 +1,8 @@
 <article class="product-card">
   <div class="product-card__image-wrapper"
+    [attr.tabindex]="product().hoverImageUrl ? 0 : null"
+    [attr.role]="product().hoverImageUrl ? 'group' : null"
+    [attr.aria-label]="product().hoverImageUrl ? 'Vista alternativa de ' + product().name + ' al enfocar' : null"
     [class.product-card__image-wrapper--ready]="!!product().hoverImageUrl && loadedHoverUrl() === product().hoverImageUrl">
     <img
       class="product-card__image"
@@ -14,14 +17,6 @@
       }
     }
 
-    <button
-      class="product-card__favorite"
-      type="button"
-      (click)="onToggleFavorite()"
-      [attr.aria-label]="isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos'"
-    >
-      {{ isFavorite() ? '♥' : '♡' }}
-    </button>
   </div>
 
   <div class="product-card__content">
