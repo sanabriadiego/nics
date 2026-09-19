@@ -1,0 +1,33 @@
+<section class="carousel" aria-label="Carteras NICS en imágenes" aria-roledescription="carrusel"
+  (keydown)="onKeydown($event)">
+  <div class="carousel__viewport" (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)" (touchcancel)="cancelTouch()">
+    @for (slide of slides; track slide.src; let i = $index) {
+      <div class="carousel__slide" [class.carousel__slide--active]="activeIndex() === i"
+        role="group" aria-roledescription="diapositiva" [attr.aria-label]="(i + 1) + ' de ' + slides.length"
+        [attr.aria-hidden]="activeIndex() !== i">
+        <img [src]="slide.src" [alt]="slide.alt" width="900" height="1200"
+          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="i === 0 ? 'high' : 'auto'" draggable="false" />
+      </div>
+    }
+    <button class="carousel__arrow carousel__arrow--previous" type="button"
+      aria-label="Imagen anterior" (click)="select(activeIndex() - 1)">
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button class="carousel__arrow carousel__arrow--next" type="button"
+      aria-label="Imagen siguiente" (click)="select(activeIndex() + 1)">
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+  <div class="carousel__navigation">
+    <div class="carousel__dots" role="group" aria-label="Elegir imagen">
+      @for (slide of slides; track slide.src; let i = $index) {
+        <button class="carousel__dot" type="button" [attr.aria-label]="'Ver imagen ' + (i + 1)"
+          [attr.aria-current]="activeIndex() === i ? 'true' : null" (click)="select(i)">
+          <span aria-hidden="true"></span>
+        </button>
+      }
+    </div>
+  </div>
+</section>

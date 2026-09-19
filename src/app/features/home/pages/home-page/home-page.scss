@@ -72,20 +72,6 @@ h1 {
   }
 }
 
-.hero__image {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  background: var(--color-secondary);
-  aspect-ratio: 4 / 5;
-}
-
-.hero__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .home-section {
   padding: 24px 0 56px;
 
