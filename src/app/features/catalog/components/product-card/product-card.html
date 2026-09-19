@@ -24,6 +24,12 @@
       {{ product().name }}
     </h3>
 
+    @if (showStock() && (product().stock === 1 || product().stock === 2)) {
+      <span class="product-card__low-stock">
+        {{ product().stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}
+      </span>
+    }
+
     @if (product().description) {
       <p class="product-card__description">
         {{ product().description }}

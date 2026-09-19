@@ -74,4 +74,23 @@ describe('ProductCardComponent', () => {
     expect(wrapper.getAttribute('aria-label')).toContain('Grecia');
     expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
+
+  it.each([
+    [0, null], [1, '¡Última unidad!'], [2, 'Últimas unidades'], [3, null], [undefined, null]
+  ])('displays the appropriate low-stock label for stock %s in store mode', (stock, label) => {
+    const fixture = render({ ...product, stock: stock as number | undefined });
+    fixture.componentRef.setInput('showStock', true);
+    fixture.detectChanges();
+    const badge = fixture.nativeElement.querySelector('.product-card__low-stock');
+    expect(badge?.textContent.trim() ?? null).toBe(label);
+    if (stock !== undefined) {
+      expect(fixture.nativeElement.querySelector('.product-card__stock').textContent).toContain(`Stock: ${stock}`);
+    }
+  });
+
+  it.each([1, 2])('hides both stock and its label in catalog mode for stock %s', (stock) => {
+    const fixture = render({ ...product, stock });
+    expect(fixture.nativeElement.querySelector('.product-card__low-stock')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.product-card__stock')).toBeNull();
+  });
 });

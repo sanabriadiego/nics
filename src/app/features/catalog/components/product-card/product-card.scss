@@ -60,6 +60,18 @@
   color: var(--color-muted);
 }
 
+.product-card__low-stock {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: #fff0c2;
+  color: #704300;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .product-card__price-options {
   display: flex;
   flex-direction: column;
