@@ -8,10 +8,11 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 export class HeroCarousel implements OnInit, OnDestroy {
   readonly slides = [
     { src: '/assets/images/hero/hero1.jpeg', alt: 'Cartera negra NICS con flecos, llevada al hombro al atardecer' },
-    { src: '/assets/images/hero/hero2.jpg', alt: 'Cartera NICS de franjas multicolores con correa amarilla' },
-    { src: '/assets/images/hero/hero3.jpeg', alt: 'Cartera beige NICS de tejido calado junto al mar' },
-    { src: '/assets/images/hero/hero4.jpg', alt: 'Cartera pequeña NICS con asas redondas y flecos, combinada con una chaqueta beige' },
-    { src: '/assets/images/hero/hero5.jpeg', alt: 'Cartera roja NICS en forma de corazón, llevada al hombro' },
+    { src: '/assets/images/hero/hero2.jpeg', alt: 'Cartera marrón NICS de tejido calado sobre una mesa en el jardín' },
+    { src: '/assets/images/hero/hero3.jpg', alt: 'Cartera verde azulada NICS con cordones y cuentas claras, llevada al hombro' },
+    { src: '/assets/images/hero/hero4.jpeg', alt: 'Cartera roja NICS en forma de corazón, combinada con un suéter rojo' },
+    { src: '/assets/images/hero/hero5.jpg', alt: 'Cartera amarilla NICS con asas redondas y flecos' },
+    { src: '/assets/images/hero/hero6.jpeg', alt: 'Cartera NICS rosa y roja con asa corta y flecos sobre un cojín claro' },
   ];
   readonly activeIndex = signal(0);
   private timer?: ReturnType<typeof setInterval>;

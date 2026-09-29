@@ -1,9 +1,9 @@
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 32px;
   align-items: center;
-  padding: 48px 0 64px;
+  padding: 8px 0 16px;
 }
 
 .hero__content {
@@ -22,6 +22,7 @@
 
 h1 {
   margin: 0;
+  font-family: 'Garamond', Georgia, serif;
   font-size: clamp(2.4rem, 6vw, 4.5rem);
   line-height: 1.05;
   color: var(--color-primary-dark);
@@ -35,10 +36,22 @@ h1 {
   line-height: 1.7;
 }
 
+.hero__actions-with-sticker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.hero__sticker {
+  width: clamp(84px, 10vw, 120px);
+  height: auto;
+  flex-shrink: 0;
+}
+
 .hero__actions {
   display: flex;
   gap: 14px;
-  margin-top: 32px;
   flex-wrap: wrap;
 }
 
@@ -73,10 +86,10 @@ h1 {
 }
 
 .home-section {
-  padding: 24px 0 56px;
+  padding: 0 0 16px;
 
   h2 {
-    margin-bottom: 24px;
+    margin: 0 0 16px;
     font-size: 2rem;
   }
 }
@@ -109,7 +122,8 @@ h1 {
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 24px;
+    padding-top: 0;
+    gap: 24px;
   }
 
   .benefits {

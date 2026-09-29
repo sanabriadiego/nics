@@ -1,11 +1,11 @@
-:host { display: block; min-width: 0; }
+:host { display: block; min-width: 0; width: 100%; max-width: 520px; justify-self: center; }
 
 .carousel__viewport {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--color-secondary);
+  background: var(--color-background);
   box-shadow: var(--shadow-md);
   touch-action: pan-y pinch-zoom;
 }
@@ -19,7 +19,7 @@
 
   &--active { opacity: 1; visibility: visible; }
 
-  img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 }
 
 button {
@@ -50,7 +50,7 @@ button {
   &--next { right: 12px; }
 }
 
-.carousel__navigation { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.carousel__navigation { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; }
 .carousel__dots { display: flex; }
 .carousel__dot {
   display: grid;

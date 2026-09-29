@@ -7,16 +7,22 @@
   </div>
   <div class="product-filters__field">
     <label for="search">Buscar</label>
+    <div class="product-filters__search">
     <input
+      #searchInput
       id="search"
       type="text"
       placeholder="Buscar en el catálogo..."
       [ngModel]="searchTerm()"
       (ngModelChange)="onSearchTermChange($event)"
     />
+    @if (searchTerm()) {
+      <button class="product-filters__clear" type="button" aria-label="Limpiar búsqueda"
+        (click)="onClearFilters(); searchInput.focus()">
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+    </div>
   </div>
 
-  <button type="button" (click)="onClearFilters()">
-    Limpiar búsqueda
-  </button>
 </section>

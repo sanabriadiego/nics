@@ -1,5 +1,3 @@
-<h1>Catálogo</h1>
-
 <app-product-filters
   [searchTerm]="productStore.searchTerm()"
   [selectedCategory]="productStore.selectedCategory()"
@@ -24,15 +22,13 @@
 @if (!productStore.loading() && !productStore.error() && productStore.filteredProducts().length === 0) {
   <div class="page-state">
     <p>No se encontraron productos.</p>
-    <button type="button" (click)="productStore.clearFilters()">
-      Limpiar búsqueda
-    </button>
   </div>
 }
 
 <section class="products-grid">
   @for (product of productStore.filteredProducts(); track product.id) {
     <app-product-card
+      class="compact"
       [product]="product"
     />
   }

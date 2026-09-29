@@ -22,13 +22,30 @@
   font-display: swap;
 }
 
-:root {
-  --font-brand: 'DM Serif Display', Georgia, serif;
-  --font-body: 'Geomini', Arial, Helvetica, sans-serif;
-  --font-heading: 'Quiche Display', Georgia, serif;
+@font-face {
+  font-family: 'Garamond';
+  src: url('/assets/fonts/EBGaramond-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
-  --color-primary: #8b5e3c;
-  --color-primary-dark: #5f3f28;
+@font-face {
+  font-family: 'Bugaki';
+  src: url('/assets/fonts/Bugaki.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-brand: 'Bugaki', Georgia, serif;
+  --font-body: 'Geomini', Arial, Helvetica, sans-serif;
+  --font-heading: 'Garamond', Georgia, serif;
+
+  --color-primary: #733030;
+  --color-primary-dark: #733030;
+  --color-nav-hover: #bc4a42;
   --color-secondary: #d8bfa7;
   --color-background: #faf7f3;
   --color-surface: #ffffff;
@@ -65,6 +82,7 @@ h3,
 h4,
 h5,
 h6 {
+  color: var(--color-primary);
   font-family: var(--font-heading);
   font-weight: 400;
 }

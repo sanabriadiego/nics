@@ -1,8 +1,7 @@
 .navbar {
   width: 100%;
-  padding: 18px 32px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  padding: 6px 32px;
+  background: transparent;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -10,10 +9,13 @@
 
 .navbar__brand {
   font-family: var(--font-brand);
-  font-size: 2rem;
+  font-size: 3rem;
+  line-height: 1.1;
   font-weight: 400;
   color: var(--color-primary-dark);
   text-decoration: none;
+
+  &:hover { color: var(--color-nav-hover); }
 }
 
 .navbar__links {
@@ -21,13 +23,20 @@
   gap: 22px;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-muted);
     text-decoration: none;
     font-weight: 500;
 
-    &:hover,
     &.active {
       color: var(--color-primary);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-nav-hover);
     }
   }
 }
@@ -35,12 +44,13 @@
 @media (max-width: 640px) {
   .navbar {
     align-items: flex-start;
-    gap: 14px;
+    gap: 0;
+    padding: 6px 20px;
     flex-direction: column;
   }
 
   .navbar__links {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 0 14px;
   }
 }

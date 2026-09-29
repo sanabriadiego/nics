@@ -21,7 +21,7 @@
 
   <div class="product-card__content">
     <h3 class="product-card__title">
-      {{ product().name }}
+      {{ product().name.toUpperCase() }}
     </h3>
 
     @if (showStock() && (product().stock === 1 || product().stock === 2)) {

@@ -17,10 +17,10 @@ describe('HeroCarousel', () => {
     return fixture;
   }
 
-  it('shows the first of five photos and only exposes the active slide', () => {
+  it('shows the first of six photos and only exposes the active slide', () => {
     const fixture = render();
     const root: HTMLElement = fixture.nativeElement;
-    expect(root.querySelectorAll('img').length).toBe(5);
+    expect(root.querySelectorAll('img').length).toBe(6);
     expect(root.querySelector('img')!.getAttribute('src')).toBe('/assets/images/hero/hero1.jpeg');
     expect(root.querySelectorAll('[aria-roledescription="diapositiva"][aria-hidden="false"]').length).toBe(1);
     expect(root.querySelector('.carousel__count')).toBeNull();
@@ -31,7 +31,7 @@ describe('HeroCarousel', () => {
     const fixture = render();
     const root: HTMLElement = fixture.nativeElement;
     root.querySelector<HTMLButtonElement>('[aria-label="Imagen anterior"]')!.click();
-    expect(fixture.componentInstance.activeIndex()).toBe(4);
+    expect(fixture.componentInstance.activeIndex()).toBe(5);
     root.querySelector<HTMLButtonElement>('[aria-label="Imagen siguiente"]')!.click();
     expect(fixture.componentInstance.activeIndex()).toBe(0);
     root.querySelector<HTMLButtonElement>('[aria-label="Ver imagen 3"]')!.click();
@@ -45,7 +45,7 @@ describe('HeroCarousel', () => {
     expect(fixture.componentInstance.activeIndex()).toBe(0);
     vi.advanceTimersByTime(1);
     expect(fixture.componentInstance.activeIndex()).toBe(1);
-    vi.advanceTimersByTime(15200);
+    vi.advanceTimersByTime(19000);
     expect(fixture.componentInstance.activeIndex()).toBe(0);
     fixture.destroy();
     vi.advanceTimersByTime(3800);
