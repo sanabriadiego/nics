@@ -11,7 +11,7 @@ describe('PhysicalStorePageComponent', () => {
   const url = '/assets/data/physical-store-products.json';
   const products: Product[] = [
     { id: 'store-siena-rainbow', name: 'Siena Rainbow', category: 'Carteras', imageUrl: '/siena.jpeg' },
-    { id: 'store-paula-multicolor', name: 'Paula Multicolor', category: 'Carteras', imageUrl: '/paula.jpeg', hoverImageUrl: '/paula1.jpeg' }
+    { id: 'store-paula-multicolor', name: 'Paula Multicolor', category: 'Carteras', imageUrl: '/paula.jpeg', galleryImageUrls: ['/paula1.jpeg'] }
   ];
   let http: HttpTestingController;
 
@@ -37,8 +37,8 @@ describe('PhysicalStorePageComponent', () => {
     fixture.detectChanges();
     const cards = fixture.nativeElement.querySelectorAll('app-product-card');
     expect(cards.length).toBe(2);
-    expect(cards[0].textContent).toContain('Paula Multicolor');
-    expect(cards[1].textContent).toContain('Siena Rainbow');
+    expect(cards[0].textContent).toContain('PAULA MULTICOLOR');
+    expect(cards[1].textContent).toContain('SIENA RAINBOW');
     expect(fixture.nativeElement.querySelector('.product-card__footer')).toBeNull();
     expect(fixture.nativeElement.querySelector('.product-card__description')).toBeNull();
     expect(fixture.nativeElement.querySelector('[aria-busy]').getAttribute('aria-busy')).toBe('false');

@@ -7,7 +7,7 @@ export interface Product {
   price?: number;
   priceOptions?: { label: string; price: number }[];
   imageUrl: string;
-  hoverImageUrl?: string;
+  galleryImageUrls?: string[];
   category: ProductCategory;
   material?: string;
   stock?: number;

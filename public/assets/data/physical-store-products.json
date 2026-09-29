@@ -4,19 +4,27 @@
     "name": "Paula Multicolor",
     "category": "Carteras",
     "imageUrl": "/assets/images/tienda_fisica/paula_multicolor/paula_multi_portada.jpeg",
-    "hoverImageUrl": "/assets/images/tienda_fisica/paula_multicolor/paula_multi1.jpeg",
     "price": 200,
     "stock": 1,
-    "description": "Cartera de mano con tejido multicolor en relieve y asas circulares rígidas."
+    "description": "Cartera de mano con tejido multicolor en relieve y asas circulares rígidas.",
+    "galleryImageUrls": [
+      "/assets/images/tienda_fisica/paula_multicolor/paula_multi1.jpeg",
+      "/assets/images/tienda_fisica/paula_multicolor/paula_multi2.jpeg",
+      "/assets/images/tienda_fisica/paula_multicolor/paula_multi3.jpeg"
+    ]
   },
   {
     "id": "store-siena-rainbow",
     "name": "Siena Rainbow",
     "category": "Carteras",
     "imageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow_portada.jpeg",
-    "hoverImageUrl": "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow1.jpeg",
     "price": 150,
     "stock": 3,
-    "description": "Cartera de franjas multicolores con asa larga y detalles colgantes."
+    "description": "Cartera de franjas multicolores con asa larga y detalles colgantes.",
+    "galleryImageUrls": [
+      "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow1.jpeg",
+      "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow2.jpeg",
+      "/assets/images/tienda_fisica/siena_rainbow/siena_rainbow3.jpeg"
+    ]
   }
 ]

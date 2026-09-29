@@ -7,9 +7,13 @@
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   grid-auto-rows: 1fr;
-  gap: 24px;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
 .page-state {

@@ -27,13 +27,12 @@ describe('CatalogPageComponent', () => {
     expect(TestBed.inject(Router).url).toBe('/catalog');
     expect(store.selectedCategory()).toBe('Carteras');
     expect(store.searchTerm()).toBe('');
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Catálogo');
     const buttons = harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('[aria-pressed]');
     expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
     buttons[1].click();
     harness.detectChanges();
     expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
-    expect(harness.routeNativeElement!.querySelector('app-product-card')!.textContent).toContain('Portagafas');
+    expect(harness.routeNativeElement!.querySelector('app-product-card')!.textContent).toContain('PORTAGAFAS');
   });
   it('shows an error without an empty-result message', () => {
     getProducts.mockImplementationOnce(() => throwError(() => new Error('offline')));

@@ -28,7 +28,6 @@
 <section class="products-grid">
   @for (product of productStore.filteredProducts(); track product.id) {
     <app-product-card
-      class="compact"
       [product]="product"
     />
   }

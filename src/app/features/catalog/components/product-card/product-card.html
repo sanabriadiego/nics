@@ -1,59 +1,35 @@
-<article class="product-card">
-  <div class="product-card__image-wrapper"
-    [attr.tabindex]="product().hoverImageUrl ? 0 : null"
-    [attr.role]="product().hoverImageUrl ? 'group' : null"
-    [attr.aria-label]="product().hoverImageUrl ? 'Vista alternativa de ' + product().name + ' al enfocar' : null"
-    [class.product-card__image-wrapper--ready]="!!product().hoverImageUrl && loadedHoverUrl() === product().hoverImageUrl">
-    <img
-      class="product-card__image"
-      [src]="product().imageUrl"
-      [alt]="product().name"
-    />
-    @if (product().hoverImageUrl; as hoverUrl) {
-      @for (url of [hoverUrl]; track url) {
-        <img class="product-card__image product-card__image--alternate"
-          [src]="url" alt="" aria-hidden="true"
-          (load)="loadedHoverUrl.set(url)" (error)="loadedHoverUrl.set(null)" />
+﻿<article class="product-card">
+  <div class="product-card__image-wrapper" role="group" [attr.aria-label]="'Fotos de ' + product().name"
+    (keydown)="onKeydown($event)" (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)" (touchcancel)="cancelTouch()">
+    @if (state().current; as current) {
+      @for (url of [current]; track url) {
+        <img class="product-card__image" [src]="url" [alt]="product().name" (error)="failed(url)" />
       }
+    } @else {
+      <span class="product-card__placeholder" role="status">{{ state().pending ? 'Cargando imagen…' : 'Imagen no disponible' }}</span>
     }
-
+    @if (state().pending; as pending) {
+      <img class="product-card__preload" [src]="pending" alt="" aria-hidden="true"
+        (load)="loaded(pending)" (error)="failed(pending)" />
+    }
+    @if (available().length > 1) {
+      <button class="product-card__arrow product-card__arrow--previous" type="button"
+        [attr.aria-label]="'Foto anterior de ' + product().name" (click)="move(-1)"><span aria-hidden="true">‹</span></button>
+      <button class="product-card__arrow product-card__arrow--next" type="button"
+        [attr.aria-label]="'Foto siguiente de ' + product().name" (click)="move(1)"><span aria-hidden="true">›</span></button>
+    }
   </div>
-
   <div class="product-card__content">
-    <h3 class="product-card__title">
-      {{ product().name.toUpperCase() }}
-    </h3>
-
+    <h3 class="product-card__title">{{ product().name.toUpperCase() }}</h3>
     @if (showStock() && (product().stock === 1 || product().stock === 2)) {
-      <span class="product-card__low-stock">
-        {{ product().stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}
-      </span>
+      <span class="product-card__low-stock">{{ product().stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}</span>
     }
-
-    @if (product().description) {
-      <p class="product-card__description">
-        {{ product().description }}
-      </p>
-    }
-
-    @if (product().priceOptions?.length || product().price !== undefined || (showStock() && product().stock !== undefined)) {
+    @if (priceText() || (showStock() && product().stock !== undefined)) {
       <div class="product-card__footer">
-        @if (product().priceOptions?.length) {
-          <div class="product-card__price-options">
-            @for (option of product().priceOptions; track option.label) {
-              <strong class="product-card__price">{{ option.label }}: {{ option.price }} Bs</strong>
-            }
-          </div>
-        } @else if (product().price !== undefined) {
-          <strong class="product-card__price">
-            {{ product().price }} Bs
-          </strong>
-        }
-
+        @if (priceText(); as price) { <span class="product-card__price">{{ price }}</span> }
         @if (showStock() && product().stock !== undefined) {
-          <span class="product-card__stock">
-            Stock: {{ product().stock }}
-          </span>
+          <span class="product-card__stock">Stock: {{ product().stock }}</span>
         }
       </div>
     }
