@@ -1,5 +1,4 @@
 <header class="store-header">
-  <h1>Tienda física</h1>
   <p>Descubre los productos disponibles para ver y comprar presencialmente en Al Estilo Gaby</p>
 </header>
 
@@ -16,7 +15,7 @@
   } @else {
     <div class="products-grid">
       @for (product of store.products(); track product.id) {
-        <app-product-card [product]="product" [showStock]="true" />
+        <app-product-card [product]="product" [showStock]="true" detailBase="/tienda-fisica" />
       }
     </div>
   }

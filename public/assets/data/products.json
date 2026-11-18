@@ -10,6 +10,28 @@
       "/assets/images/catalogo/grecia/grecia1.jpeg",
       "/assets/images/catalogo/grecia/grecia2.jpeg",
       "/assets/images/catalogo/grecia/grecia3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Ancho",
+            "value": "23 cm"
+          },
+          {
+            "label": "Alto",
+            "value": "21 cm"
+          },
+          {
+            "label": "Base",
+            "value": "7 cm"
+          },
+          {
+            "label": "Asa",
+            "value": "55 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -22,6 +44,24 @@
     "galleryImageUrls": [
       "/assets/images/catalogo/nerea/nerea1.jpeg",
       "/assets/images/catalogo/nerea/nerea2.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Ancho",
+            "value": "26 cm"
+          },
+          {
+            "label": "Alto",
+            "value": "16 cm"
+          },
+          {
+            "label": "Correa",
+            "value": "55 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -44,6 +84,34 @@
       "/assets/images/catalogo/niki/niki1.jpg",
       "/assets/images/catalogo/niki/niki2.jpg",
       "/assets/images/catalogo/niki/niki3.jpg"
+    ],
+    "measurementGroups": [
+      {
+        "title": "Baby Niki",
+        "measurements": [
+          {
+            "label": "Tamaño",
+            "value": "14 × 14 cm"
+          },
+          {
+            "label": "Asa",
+            "value": "110 cm"
+          }
+        ]
+      },
+      {
+        "title": "Mid Niki",
+        "measurements": [
+          {
+            "label": "Tamaño",
+            "value": "17 × 17 cm"
+          },
+          {
+            "label": "Asa",
+            "value": "110 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -57,6 +125,16 @@
       "/assets/images/catalogo/nina/nina1.jpeg",
       "/assets/images/catalogo/nina/nina2.jpeg",
       "/assets/images/catalogo/nina/nina3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Correa",
+            "value": "55 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -70,6 +148,24 @@
       "/assets/images/catalogo/paula/paula1.jpeg",
       "/assets/images/catalogo/paula/paula2.jpeg",
       "/assets/images/catalogo/paula/paula3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Alto",
+            "value": "20 cm"
+          },
+          {
+            "label": "Ancho",
+            "value": "34 cm"
+          },
+          {
+            "label": "Argollas",
+            "value": "14.5 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -86,6 +182,24 @@
       "/assets/images/catalogo/petunia/petunia1.jpeg",
       "/assets/images/catalogo/petunia/petunia 2.jpeg",
       "/assets/images/catalogo/petunia/petunia 3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Alto",
+            "value": "24 cm"
+          },
+          {
+            "label": "Ancho",
+            "value": "30 cm"
+          },
+          {
+            "label": "Asa",
+            "value": "60 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -102,6 +216,28 @@
       "/assets/images/catalogo/valentine/valentine1.jpeg",
       "/assets/images/catalogo/valentine/valentine2.jpeg",
       "/assets/images/catalogo/valentine/valentine3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Ancho",
+            "value": "25 cm"
+          },
+          {
+            "label": "Alto",
+            "value": "22 cm"
+          },
+          {
+            "label": "Grueso",
+            "value": "5 cm"
+          },
+          {
+            "label": "Correa",
+            "value": "60 cm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -115,6 +251,16 @@
       "/assets/images/catalogo/vicky/vicky1.jpeg",
       "/assets/images/catalogo/vicky/vicky2.jpeg",
       "/assets/images/catalogo/vicky/vicky3.jpeg"
+    ],
+    "measurementGroups": [
+      {
+        "measurements": [
+          {
+            "label": "Tamaño",
+            "value": "32 × 32 cm"
+          }
+        ]
+      }
     ]
   },
   {

@@ -1,26 +1,6 @@
-﻿<article class="product-card">
-  <div class="product-card__image-wrapper" role="group" [attr.aria-label]="'Fotos de ' + product().name"
-    (keydown)="onKeydown($event)" (touchstart)="onTouchStart($event)"
-    (touchend)="onTouchEnd($event)" (touchcancel)="cancelTouch()">
-    @if (state().current; as current) {
-      @for (url of [current]; track url) {
-        <img class="product-card__image" [src]="url" [alt]="product().name" (error)="failed(url)" />
-      }
-    } @else {
-      <span class="product-card__placeholder" role="status">{{ state().pending ? 'Cargando imagen…' : 'Imagen no disponible' }}</span>
-    }
-    @if (state().pending; as pending) {
-      <img class="product-card__preload" [src]="pending" alt="" aria-hidden="true"
-        (load)="loaded(pending)" (error)="failed(pending)" />
-    }
-    @if (available().length > 1) {
-      <button class="product-card__arrow product-card__arrow--previous" type="button"
-        [attr.aria-label]="'Foto anterior de ' + product().name" (click)="move(-1)"><span aria-hidden="true">‹</span></button>
-      <button class="product-card__arrow product-card__arrow--next" type="button"
-        [attr.aria-label]="'Foto siguiente de ' + product().name" (click)="move(1)"><span aria-hidden="true">›</span></button>
-    }
-  </div>
-  <div class="product-card__content">
+<article class="product-card">
+  <app-product-gallery [product]="product()" [detailLink]="detailLink()" />
+  <a class="product-card__content" [routerLink]="detailLink()">
     <h3 class="product-card__title">{{ product().name.toUpperCase() }}</h3>
     @if (showStock() && (product().stock === 1 || product().stock === 2)) {
       <span class="product-card__low-stock">{{ product().stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}</span>
@@ -33,5 +13,5 @@
         }
       </div>
     }
-  </div>
+  </a>
 </article>

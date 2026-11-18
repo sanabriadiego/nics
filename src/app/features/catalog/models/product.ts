@@ -6,6 +6,7 @@ export interface Product {
   description?: string;
   price?: number;
   priceOptions?: { label: string; price: number }[];
+  measurementGroups?: { title?: string; measurements: { label: string; value: string }[] }[];
   imageUrl: string;
   galleryImageUrls?: string[];
   category: ProductCategory;
