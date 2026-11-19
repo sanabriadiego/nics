@@ -1,6 +1,7 @@
 .contact-page {
   display: grid;
-  gap: 36px;
+  gap: clamp(16px, 4vw, 36px);
+  margin-block-start: -12px;
 }
 
 .contact-hero {
@@ -8,7 +9,7 @@
 
   span {
     display: inline-block;
-    margin-bottom: 12px;
+    margin-bottom: clamp(6px, 1.55vw, 12px);
     color: var(--color-primary);
     font-size: 0.85rem;
     font-weight: 700;
@@ -18,17 +19,18 @@
 
   h1 {
     margin: 0;
-    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-size: clamp(1.9rem, 5vw, 3.6rem);
     line-height: 1.08;
+    text-wrap: balance;
     color: var(--color-primary-dark);
   }
 
   p {
     max-width: 620px;
-    margin: 18px 0 0;
+    margin: clamp(10px, 2vw, 18px) 0 0;
     color: var(--color-muted);
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: clamp(1rem, 1.9vw, 1.05rem);
+    line-height: 1.5;
   }
 }
 
@@ -56,6 +58,14 @@
   }
 }
 
+.contact-card:not(.contact-card--highlight) {
+  padding: clamp(14px, 3vw, 26px);
+
+  h2 {
+    margin-bottom: clamp(12px, 2vw, 22px);
+  }
+}
+
 .contact-card--highlight {
   background: linear-gradient(
     135deg,
@@ -76,7 +86,7 @@
 }
 
 .contact-item {
-  padding: 16px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--color-border);
 
   &:last-child {
@@ -96,6 +106,12 @@
   }
 }
 
+@media (min-width: 44rem) {
+  .contact-page {
+    margin-block-start: 0;
+  }
+}
+
 @media (max-width: 880px) {
   .contact-content {
     grid-template-columns: 1fr;
@@ -105,20 +121,47 @@
 .contact-social {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   min-height: 44px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
   color: var(--color-primary-dark);
   text-decoration: none;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 
-  &:hover {
-    background: var(--color-background);
-    strong { text-decoration: underline; }
+  strong {
+    margin-bottom: 2px;
   }
 
   &:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
+  }
+}
+
+.contact-social[href^='https://wa.me/'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+
+  strong,
+  .contact-social__detail {
+    color: inherit;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-social:hover {
+    background: var(--color-background);
+
+    strong {
+      text-decoration: underline;
+    }
+  }
+
+  .contact-social[href^='https://wa.me/']:hover {
+    background: color-mix(in srgb, var(--color-primary) 88%, var(--color-text));
   }
 }
 
