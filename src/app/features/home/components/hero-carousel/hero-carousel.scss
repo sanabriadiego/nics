@@ -1,11 +1,17 @@
-:host { display: block; min-width: 0; width: 100%; max-width: 520px; justify-self: center; }
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 27rem;
+  justify-self: center;
+}
 
 .carousel__viewport {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-background);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-md);
+  background: var(--color-surface);
   box-shadow: var(--shadow-md);
   touch-action: pan-y pinch-zoom;
 }
@@ -45,24 +51,77 @@ button {
   font-size: 2rem;
   line-height: 1;
 
-  &:hover { background: var(--color-surface); }
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--color-surface);
+  }
+
   &--previous { left: 12px; }
   &--next { right: 12px; }
 }
 
-.carousel__navigation { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; }
-.carousel__dots { display: flex; }
+.carousel__navigation {
+  margin-top: 4px;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+}
+
 .carousel__dot {
   display: grid;
   place-items: center;
-  width: 36px;
+  flex: 0 1 44px;
+  min-width: 0;
   height: 44px;
   padding: 0;
   background: transparent;
   border-radius: var(--radius-sm);
 
-  span { width: 8px; height: 8px; border-radius: 50%; background: var(--color-muted); }
-  &[aria-current='true'] span { width: 20px; border-radius: 6px; background: var(--color-primary-dark); }
+  span {
+    width: 20px;
+    height: 8px;
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
+    transform: scaleX(0.4);
+  }
+
+  &[aria-current='true'] span {
+    background: var(--color-primary-dark);
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 44rem) {
+  :host {
+    max-width: 31rem;
+    justify-self: end;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel__arrow:hover {
+    background: var(--color-surface);
+    color: var(--color-nav-hover);
+  }
+
+  .carousel__dot:hover span {
+    background: var(--color-primary-dark);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel__arrow {
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+
+    &:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+  }
+
+  .carousel__dot span {
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
