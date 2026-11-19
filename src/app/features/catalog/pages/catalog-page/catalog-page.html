@@ -1,3 +1,5 @@
+<h1 class="catalog-title">Catálogo</h1>
+
 <app-product-filters
   [searchTerm]="productStore.searchTerm()"
   [selectedCategory]="productStore.selectedCategory()"
@@ -7,23 +9,19 @@
   (clearFilters)="productStore.clearFilters()"
 />
 
-@if (productStore.loading()) {
-  <div class="page-state">
-    <p>Cargando productos...</p>
-  </div>
-}
+<div role="status">
+  @if (productStore.loading()) {
+    <p class="page-state">Cargando productos...</p>
+  } @else if (!productStore.error() && productStore.filteredProducts().length === 0) {
+    <p class="page-state">No se encontraron productos.</p>
+  }
+</div>
 
-@if (productStore.error()) {
-  <div class="page-state page-state--error">
-    <p>{{ productStore.error() }}</p>
-  </div>
-}
-
-@if (!productStore.loading() && !productStore.error() && productStore.filteredProducts().length === 0) {
-  <div class="page-state">
-    <p>No se encontraron productos.</p>
-  </div>
-}
+<div role="alert">
+  @if (productStore.error(); as error) {
+    <p class="page-state page-state--error">{{ error }}</p>
+  }
+</div>
 
 <section class="products-grid">
   @for (product of productStore.filteredProducts(); track product.id) {

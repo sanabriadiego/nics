@@ -49,3 +49,10 @@
   outline: var(--catalog-card-focus-width, 2px) solid var(--color-primary);
   outline-offset: -3px;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card__content:hover .product-card__title {
+    text-decoration-line: var(--catalog-card-title-hover-decoration, none);
+    text-underline-offset: 0.15em;
+  }
+}
