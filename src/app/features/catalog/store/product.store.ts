@@ -1,8 +1,8 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { ProductRepository } from '../repositories/product.repository';
-import { Product, ProductCategory } from '../models/product';
+import { ProductRepository } from '../../../shared/domain/product.repository';
+import { PRODUCT_CATEGORIES, Product, ProductCategory } from '../../../shared/domain/product.model';
 
 /**
  * Estado de la página de Catálogo. Se provee en el propio componente, así cada visita
@@ -29,7 +29,7 @@ export class ProductStore {
   readonly searchTerm = this.searchTermSignal.asReadonly();
   readonly selectedCategory = this.selectedCategorySignal.asReadonly();
 
-  readonly categories: ProductCategory[] = ['Carteras', 'Accesorios'];
+  readonly categories = PRODUCT_CATEGORIES;
 
   readonly filteredProducts = computed(() => {
     const searchTerm = this.searchTerm().toLowerCase().trim();

@@ -1,12 +1,13 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ProductRepository, ProductSource } from '../../repositories/product.repository';
-import { ProductGalleryComponent } from '../../components/product-gallery/product-gallery';
+import { ProductRepository, ProductSource } from '../../../../shared/domain/product.repository';
+import { ProductGalleryComponent } from '../../../../shared/ui/product-gallery/product-gallery';
+import { BsPricePipe } from '../../../../shared/pipes/bs-price.pipe';
 
 @Component({
   selector: 'app-product-detail-page',
-  imports: [RouterLink, ProductGalleryComponent],
+  imports: [RouterLink, ProductGalleryComponent, BsPricePipe],
   templateUrl: './product-detail-page.html',
   styleUrl: './product-detail-page.scss'
 })
@@ -27,12 +28,6 @@ export class ProductDetailPageComponent {
   readonly isPhysicalStore = computed(() => this.source() === 'physical-store');
   readonly backLink = computed(() => this.isPhysicalStore() ? '/tienda-fisica' : '/catalog');
   readonly backLabel = computed(() => this.isPhysicalStore() ? 'Volver a Tienda física' : 'Volver al catálogo');
-  readonly variants = computed(() => (this.product()?.priceOptions ?? []).map(option => ({
-    ...option,
-    group: this.product()?.measurementGroups?.find(group => group.title === option.label)
-  })));
-  readonly otherGroups = computed(() => this.product()?.measurementGroups?.filter(group =>
-    !this.variants().some(variant => variant.group === group)) ?? []);
 
   retry(): void {
     this.productResource.reload();

@@ -5,24 +5,24 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
 import { ProductDetailPageComponent } from './product-detail-page';
-import { provideJsonProductRepository } from '../../repositories/json-product.repository';
+import { provideJsonProductRepository } from '../../../../shared/domain/json-product.repository';
 
 describe('ProductDetailPageComponent', () => {
   let http: HttpTestingController;
   const product = { id: 'bag-niki', name: 'Niki', category: 'Carteras', imageUrl: '/cover.jpeg',
     description: 'Cartera tejida', stock: 1,
-    priceOptions: [{ label: 'Baby Niki', price: 130 }, { label: 'Mid Niki', price: 170 }],
-    measurementGroups: [
-      { title: 'Baby Niki', measurements: [{ label: 'Tamaño', value: '14 × 14 cm' }] },
-      { title: 'Mid Niki', measurements: [{ label: 'Tamaño', value: '17 × 17 cm' }] }
-    ] };
+    variants: [
+      { label: 'Baby Niki', price: 130, measurements: [{ label: 'Tamaño', value: '14 × 14 cm' }] },
+      { label: 'Mid Niki', price: 170, measurements: [{ label: 'Tamaño', value: '17 × 17 cm' }] }
+    ],
+    measurementGroups: [{ title: 'Correa', measurements: [{ label: 'Largo', value: '110 cm' }] }] };
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClient(), provideHttpClientTesting(),
       provideJsonProductRepository()] });
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => http.verify());
-  it('loads a direct URL and pairs variant measurements with prices, hiding catalog stock', async () => {
+  it('loads a direct URL and shows each variant with its own price and measurements, hiding catalog stock', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/catalog/bag-niki', ProductDetailPageComponent);
     expect(harness.routeNativeElement!.textContent).toContain('Cargando producto');
@@ -34,6 +34,8 @@ describe('ProductDetailPageComponent', () => {
     expect(variants[0].textContent).toContain('14 × 14 cm');
     expect(variants[1].textContent).toContain('Mid Niki: 170 Bs');
     expect(variants[1].textContent).toContain('17 × 17 cm');
+    expect(harness.routeNativeElement!.querySelector('.measurements')!.textContent).toContain('Correa');
+    expect(harness.routeNativeElement!.querySelector('.measurements')!.textContent).toContain('110 cm');
     expect(harness.routeNativeElement!.textContent).toContain('Cartera tejida');
     expect(harness.routeNativeElement!.querySelector('.stock')).toBeNull();
     expect(harness.routeNativeElement!.querySelector('.back-link')!.getAttribute('href')).toBe('/catalog');

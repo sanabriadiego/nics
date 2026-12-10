@@ -1,7 +1,7 @@
-﻿import { provideRouter } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { ProductCardComponent } from './product-card';
-import { Product } from '../../models/product';
+import { Product } from '../../domain/product.model';
 
 describe('ProductCardComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
@@ -30,16 +30,16 @@ describe('ProductCardComponent', () => {
     expect(fixture.nativeElement.querySelector('.product-card__stock').textContent).toContain('Stock: 0');
   });
   it('shows a plain price range without size labels and supports empty or equal options', () => {
-    const fixture = render({ ...product, price: 999, priceOptions: [
+    const fixture = render({ ...product, price: 999, variants: [
       { label: 'Mid Niki', price: 170 }, { label: 'Baby Niki', price: 130 }
     ] });
     expect(fixture.nativeElement.querySelector('.product-card__price').textContent).toBe('130 Bs - 170 Bs');
     expect(fixture.nativeElement.querySelector('strong')).toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('Baby');
-    fixture.componentRef.setInput('product', { ...product, price: 180, priceOptions: [] });
+    fixture.componentRef.setInput('product', { ...product, price: 180, variants: [] });
     fixture.detectChanges();
     expect(fixture.componentInstance.priceText()).toBe('180 Bs');
-    fixture.componentRef.setInput('product', { ...product, priceOptions: [{ label: 'One', price: 130 }] });
+    fixture.componentRef.setInput('product', { ...product, variants: [{ label: 'One', price: 130 }] });
     fixture.detectChanges();
     expect(fixture.componentInstance.priceText()).toBe('130 Bs');
   });

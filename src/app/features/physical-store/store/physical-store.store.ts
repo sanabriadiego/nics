@@ -1,8 +1,8 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { Product, sortProductsByName } from '../../catalog/models/product';
-import { ProductRepository } from '../../catalog/repositories/product.repository';
+import { Product, sortProductsByName } from '../../../shared/domain/product.model';
+import { ProductRepository } from '../../../shared/domain/product.repository';
 
 @Injectable()
 export class PhysicalStoreStore {

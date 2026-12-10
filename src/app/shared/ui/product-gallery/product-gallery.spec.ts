@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { ProductGalleryComponent } from './product-gallery';
-import { Product } from '../../models/product';
+import { Product } from '../../domain/product.model';
 
 describe('ProductGalleryComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));

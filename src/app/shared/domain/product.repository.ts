@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { Product } from '../models/product';
+import { Product } from './product.model';
 
 /** Origen de los productos: el catálogo por encargo o lo disponible en la tienda física. */
 export type ProductSource = 'catalog' | 'physical-store';

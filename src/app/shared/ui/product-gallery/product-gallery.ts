@@ -1,11 +1,9 @@
 import { Component, afterRenderEffect, computed, ElementRef, inject, input, linkedSignal, viewChildren } from '@angular/core';
 import { Router } from '@angular/router';
-import { Product } from '../../models/product';
+import { Product } from '../../domain/product.model';
 
 @Component({
   selector: 'app-product-gallery',
-  standalone: true,
-
   templateUrl: './product-gallery.html',
   styleUrl: './product-gallery.scss'
 })

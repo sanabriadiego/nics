@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, Provider } from '@angular/core';
 import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
 
-import { Product } from '../models/product';
+import { Product } from './product.model';
 import { ProductRepository, ProductSource } from './product.repository';
 
 const PRODUCT_DATA_URLS: Record<ProductSource, string> = {

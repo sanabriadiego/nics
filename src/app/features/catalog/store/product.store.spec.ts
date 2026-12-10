@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { ProductStore } from './product.store';
-import { ProductRepository } from '../repositories/product.repository';
-import { Product } from '../models/product';
+import { ProductRepository } from '../../../shared/domain/product.repository';
+import { Product } from '../../../shared/domain/product.model';
 
 describe('ProductStore', () => {
   const products: Product[] = [

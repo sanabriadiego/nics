@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ProductCardComponent } from '../../../catalog/components/product-card/product-card';
+import { ProductCardComponent } from '../../../../shared/ui/product-card/product-card';
 import { PhysicalStoreStore } from '../../store/physical-store.store';
 
 @Component({

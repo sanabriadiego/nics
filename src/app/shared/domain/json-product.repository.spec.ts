@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { Product } from '../models/product';
+import { Product } from './product.model';
 import { provideJsonProductRepository } from './json-product.repository';
 import { ProductRepository } from './product.repository';
 

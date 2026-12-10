@@ -5,8 +5,8 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
 import { PhysicalStorePageComponent } from './physical-store-page';
-import { Product } from '../../../catalog/models/product';
-import { provideJsonProductRepository } from '../../../catalog/repositories/json-product.repository';
+import { Product } from '../../../../shared/domain/product.model';
+import { provideJsonProductRepository } from '../../../../shared/domain/json-product.repository';
 
 describe('PhysicalStorePageComponent', () => {
   const url = '/assets/data/physical-store-products.json';

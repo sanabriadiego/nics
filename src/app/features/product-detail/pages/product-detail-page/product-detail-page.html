@@ -12,25 +12,25 @@
     <div class="product-detail__information">
       <h1>{{ product.name }}</h1>
       @if (product.description) { <p class="description">{{ product.description }}</p> }
-      @for (variant of variants(); track variant.label) {
+      @for (variant of product.variants ?? []; track variant.label) {
         <section class="variant">
-          <h2>{{ variant.label }}: {{ variant.price }} Bs</h2>
-          @if (variant.group; as group) {
+          <h2>{{ variant.label }}: {{ variant.price | bsPrice }}</h2>
+          @if (variant.measurements?.length) {
             <h3>Medidas</h3>
             <dl>
-              @for (measurement of group.measurements; track $index) {
+              @for (measurement of variant.measurements; track $index) {
                 <div><dt>{{ measurement.label }}</dt><dd>{{ measurement.value }}</dd></div>
               }
             </dl>
           }
         </section>
       } @empty {
-        @if (product.price !== undefined) { <p class="price">{{ product.price }} Bs</p> }
+        @if (product.price !== undefined) { <p class="price">{{ product.price | bsPrice }}</p> }
       }
-      @if (otherGroups().length) {
+      @if (product.measurementGroups?.length) {
         <section class="measurements">
           <h2>Medidas</h2>
-          @for (group of otherGroups(); track $index) {
+          @for (group of product.measurementGroups; track $index) {
             @if (group.title) { <h3>{{ group.title }}</h3> }
             <dl>
               @for (measurement of group.measurements; track $index) {

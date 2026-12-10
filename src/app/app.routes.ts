@@ -4,13 +4,13 @@ export const routes: Routes = [
     {
         path: 'catalog/:id',
         data: { source: 'catalog' },
-        loadComponent: () => import('./features/catalog/pages/product-detail-page/product-detail-page')
+        loadComponent: () => import('./features/product-detail/pages/product-detail-page/product-detail-page')
             .then(m => m.ProductDetailPageComponent)
     },
     {
         path: 'tienda-fisica/:id',
         data: { source: 'physical-store' },
-        loadComponent: () => import('./features/catalog/pages/product-detail-page/product-detail-page')
+        loadComponent: () => import('./features/product-detail/pages/product-detail-page/product-detail-page')
             .then(m => m.ProductDetailPageComponent)
     },
     {

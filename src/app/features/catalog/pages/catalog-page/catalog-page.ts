@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ProductStore } from '../../store/product.store';
-import { ProductCardComponent } from '../../components/product-card/product-card';
+import { ProductCardComponent } from '../../../../shared/ui/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
 
 

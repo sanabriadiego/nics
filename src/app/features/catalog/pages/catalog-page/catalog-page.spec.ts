@@ -3,7 +3,7 @@ import { provideRouter, Router, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of, throwError } from 'rxjs';
 import { CatalogPageComponent } from './catalog-page';
-import { ProductRepository } from '../../repositories/product.repository';
+import { ProductRepository } from '../../../../shared/domain/product.repository';
 import { routes } from '../../../../app.routes';
 
 describe('CatalogPageComponent', () => {
