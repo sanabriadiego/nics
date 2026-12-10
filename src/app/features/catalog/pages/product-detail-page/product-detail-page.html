@@ -1,12 +1,12 @@
-﻿<a class="back-link" [routerLink]="backLink()">{{ backLabel() }}</a>
-@if (state().loading) {
+<a class="back-link" [routerLink]="backLink()">{{ backLabel() }}</a>
+@if (productResource.isLoading()) {
   <p class="page-state" role="status">Cargando producto...</p>
-} @else if (state().error) {
+} @else if (productResource.error()) {
   <div class="page-state" role="alert">
     <p>No se pudo cargar el producto.</p>
     <button type="button" (click)="retry()">Reintentar</button>
   </div>
-} @else if (state().product; as product) {
+} @else if (product(); as product) {
   <article class="product-detail">
     <app-product-gallery [product]="product" [detail]="true" />
     <div class="product-detail__information">
@@ -40,7 +40,7 @@
           }
         </section>
       }
-      @if (state().store && product.stock !== undefined) {
+      @if (isPhysicalStore() && product.stock !== undefined) {
         <p class="stock">Stock: {{ product.stock }}</p>
         @if (product.stock === 1 || product.stock === 2) {
           <span class="low-stock">{{ product.stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}</span>

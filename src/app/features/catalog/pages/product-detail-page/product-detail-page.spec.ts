@@ -1,10 +1,11 @@
-﻿import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
 import { ProductDetailPageComponent } from './product-detail-page';
+import { provideJsonProductRepository } from '../../repositories/json-product.repository';
 
 describe('ProductDetailPageComponent', () => {
   let http: HttpTestingController;
@@ -16,7 +17,8 @@ describe('ProductDetailPageComponent', () => {
       { title: 'Mid Niki', measurements: [{ label: 'Tamaño', value: '17 × 17 cm' }] }
     ] };
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClient(), provideHttpClientTesting(),
+      provideJsonProductRepository()] });
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => http.verify());
@@ -25,6 +27,7 @@ describe('ProductDetailPageComponent', () => {
     await harness.navigateByUrl('/catalog/bag-niki', ProductDetailPageComponent);
     expect(harness.routeNativeElement!.textContent).toContain('Cargando producto');
     http.expectOne('/assets/data/products.json').flush([product]);
+    await harness.fixture.whenStable();
     harness.detectChanges();
     const variants = harness.routeNativeElement!.querySelectorAll('.variant');
     expect(variants[0].textContent).toContain('Baby Niki: 130 Bs');
@@ -35,13 +38,14 @@ describe('ProductDetailPageComponent', () => {
     expect(harness.routeNativeElement!.querySelector('.stock')).toBeNull();
     expect(harness.routeNativeElement!.querySelector('.back-link')!.getAttribute('href')).toBe('/catalog');
   });
-  it('cancels stale requests on ID changes and handles an unknown product', async () => {
+  it('reuses one download across product changes and handles an unknown product', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/catalog/old', ProductDetailPageComponent);
-    const old = http.expectOne('/assets/data/products.json');
+    const request = http.expectOne('/assets/data/products.json');
     await harness.navigateByUrl('/catalog/new', ProductDetailPageComponent);
-    expect(old.cancelled).toBe(true);
-    http.expectOne('/assets/data/products.json').flush([]);
+    http.expectNone('/assets/data/products.json');
+    request.flush([]);
+    await harness.fixture.whenStable();
     harness.detectChanges();
     expect(harness.routeNativeElement!.textContent).toContain('Producto no encontrado');
   });
@@ -49,12 +53,15 @@ describe('ProductDetailPageComponent', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/tienda-fisica/store-bag', ProductDetailPageComponent);
     http.expectOne('/assets/data/physical-store-products.json').flush('', {status:503,statusText:'Unavailable'});
+    await harness.fixture.whenStable();
     harness.detectChanges();
     expect(harness.routeNativeElement!.querySelector('[role="alert"]')).not.toBeNull();
     harness.routeNativeElement!.querySelector<HTMLButtonElement>('button')!.click();
+    harness.detectChanges();
     http.expectOne('/assets/data/physical-store-products.json').flush([
       {id:'store-bag',name:'Paula Multicolor',imageUrl:'/cover.jpeg',category:'Carteras',stock:1,price:200}
     ]);
+    await harness.fixture.whenStable();
     harness.detectChanges();
     expect(harness.routeNativeElement!.querySelector('.stock')!.textContent).toContain('Stock: 1');
     expect(harness.routeNativeElement!.querySelector('.low-stock')!.textContent).toContain('¡Última unidad!');

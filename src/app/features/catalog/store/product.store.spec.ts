@@ -10,15 +10,20 @@ describe('ProductStore', () => {
     { id: 'g', name: 'Grecia', category: 'Carteras', imageUrl: '/g.jpeg', description: 'Artesanal' },
     { id: 'p', name: 'Portagafas', category: 'Accesorios', imageUrl: '/p.jpeg' }
   ];
+  const getAll = vi.fn(() => of(products));
   let store: ProductStore;
   beforeEach(() => {
+    getAll.mockClear();
     TestBed.configureTestingModule({ providers: [
-      { provide: ProductRepository, useValue: { getProducts: () => of(products) } }
+      ProductStore,
+      { provide: ProductRepository, useValue: { getAll } }
     ] });
     store = TestBed.inject(ProductStore);
-    store.loadProducts();
+    TestBed.tick();
   });
-  it('defaults to bags, sorts alphabetically and defaults featured to false', () => {
+  it('loads catalog products, defaults to bags, sorts alphabetically and defaults featured to false', () => {
+    expect(getAll).toHaveBeenCalledWith('catalog');
+    expect(store.loading()).toBe(false);
     expect(store.selectedCategory()).toBe('Carteras');
     expect(store.filteredProducts().map(p => p.name)).toEqual(['Grecia', 'Vicky']);
     expect(store.products().every(p => p.isFeatured === false)).toBe(true);

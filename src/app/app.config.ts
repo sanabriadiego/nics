@@ -1,19 +1,15 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { routes } from './app.routes';
-import { JsonProductRepository } from './features/catalog/repositories/json-product.repository';
-import { ProductRepository } from './features/catalog/repositories/product.repository';
-import { provideHttpClient } from '@angular/common/http';
+import { provideJsonProductRepository } from './features/catalog/repositories/json-product.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(),
-    {
-      provide: ProductRepository,
-      useClass: JsonProductRepository
-    }
+    provideJsonProductRepository()
   ]
 };

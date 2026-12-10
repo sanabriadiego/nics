@@ -1,23 +1,30 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { ProductRepository } from '../repositories/product.repository';
 import { Product, ProductCategory } from '../models/product';
 
-@Injectable({
-  providedIn: 'root'
-})
+/**
+ * Estado de la página de Catálogo. Se provee en el propio componente, así cada visita
+ * empieza con los filtros por defecto; los datos vienen de la caché del repositorio.
+ */
+@Injectable()
 export class ProductStore {
   private readonly productRepository = inject(ProductRepository);
 
-  private readonly productsSignal = signal<Product[]>([]);
-  private readonly loadingSignal = signal(false);
-  private readonly errorSignal = signal<string | null>(null);
+  private readonly productsResource = rxResource({
+    stream: () => this.productRepository.getAll('catalog').pipe(
+      map(products => products.map(product => ({ ...product, isFeatured: product.isFeatured ?? false })))
+    )
+  });
 
   private readonly searchTermSignal = signal('');
   private readonly selectedCategorySignal = signal<ProductCategory>('Carteras');
 
-  readonly products = this.productsSignal.asReadonly();
-  readonly loading = this.loadingSignal.asReadonly();
-  readonly error = this.errorSignal.asReadonly();
+  readonly products = computed<Product[]>(() =>
+    this.productsResource.hasValue() ? this.productsResource.value() : []);
+  readonly loading = this.productsResource.isLoading;
+  readonly error = computed(() => this.productsResource.error() ? 'No se pudieron cargar los productos.' : null);
 
   readonly searchTerm = this.searchTermSignal.asReadonly();
   readonly selectedCategory = this.selectedCategorySignal.asReadonly();
@@ -40,20 +47,8 @@ export class ProductStore {
     }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
   });
 
-  loadProducts(): void {
-    this.loadingSignal.set(true);
-    this.errorSignal.set(null);
-
-    this.productRepository.getProducts().subscribe({
-      next: products => {
-        this.productsSignal.set(products.map(product => ({ ...product, isFeatured: product.isFeatured ?? false })));
-        this.loadingSignal.set(false);
-      },
-      error: () => {
-        this.errorSignal.set('No se pudieron cargar los productos.');
-        this.loadingSignal.set(false);
-      }
-    });
+  reload(): void {
+    this.productsResource.reload();
   }
 
   setSearchTerm(searchTerm: string): void {

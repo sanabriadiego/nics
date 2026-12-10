@@ -14,3 +14,8 @@ export interface Product {
   stock?: number;
   isFeatured?: boolean;
 }
+
+/** Devuelve una copia ordenada alfabéticamente por nombre, con reglas del español. */
+export function sortProductsByName(products: readonly Product[]): Product[] {
+  return [...products].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+}

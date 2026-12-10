@@ -19,7 +19,10 @@
 
 <div role="alert">
   @if (productStore.error(); as error) {
-    <p class="page-state page-state--error">{{ error }}</p>
+    <div class="page-state page-state--error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="productStore.reload()">Reintentar</button>
+    </div>
   }
 </div>
 

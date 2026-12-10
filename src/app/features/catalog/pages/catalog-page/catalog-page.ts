@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ProductStore } from '../../store/product.store';
 import { ProductCardComponent } from '../../components/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
@@ -6,17 +6,11 @@ import { ProductFilters } from '../../components/product-filters/product-filters
 
 @Component({
   selector: 'app-catalog-page',
-  standalone: true,
   imports: [ProductCardComponent, ProductFilters],
+  providers: [ProductStore],
   templateUrl: './catalog-page.html',
   styleUrl: './catalog-page.scss'
 })
-export class CatalogPageComponent implements OnInit {
+export class CatalogPageComponent {
   readonly productStore = inject(ProductStore);
-
-  ngOnInit(): void {
-    this.productStore.setSelectedCategory('Carteras');
-    this.productStore.loadProducts();
-  }
-
 }

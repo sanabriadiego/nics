@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ProductCardComponent } from '../../../catalog/components/product-card/product-card';
 import { PhysicalStoreStore } from '../../store/physical-store.store';
 
@@ -9,10 +9,6 @@ import { PhysicalStoreStore } from '../../store/physical-store.store';
   templateUrl: './physical-store-page.html',
   styleUrl: './physical-store-page.scss'
 })
-export class PhysicalStorePageComponent implements OnInit {
+export class PhysicalStorePageComponent {
   readonly store = inject(PhysicalStoreStore);
-
-  ngOnInit(): void {
-    this.store.loadProducts();
-  }
 }

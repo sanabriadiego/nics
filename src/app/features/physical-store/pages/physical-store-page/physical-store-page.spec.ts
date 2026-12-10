@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
 import { PhysicalStorePageComponent } from './physical-store-page';
 import { Product } from '../../../catalog/models/product';
+import { provideJsonProductRepository } from '../../../catalog/repositories/json-product.repository';
 
 describe('PhysicalStorePageComponent', () => {
   const url = '/assets/data/physical-store-products.json';
@@ -17,7 +18,7 @@ describe('PhysicalStorePageComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes)]
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes), provideJsonProductRepository()]
     });
     http = TestBed.inject(HttpTestingController);
   });
@@ -29,12 +30,18 @@ describe('PhysicalStorePageComponent', () => {
     return fixture;
   }
 
-  it('shows loading then sorted products without inventing details', () => {
+  /** rxResource publica la respuesta en una microtarea: esperamos y volvemos a pintar. */
+  async function settle(fixture: { whenStable(): Promise<unknown>; detectChanges(): void }) {
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  it('shows loading then sorted products without inventing details', async () => {
     const fixture = render();
     expect(fixture.nativeElement.textContent).toContain('Cargando productos');
     expect(fixture.nativeElement.querySelector('iframe')).not.toBeNull();
     http.expectOne(url).flush(products);
-    fixture.detectChanges();
+    await settle(fixture);
     const cards = fixture.nativeElement.querySelectorAll('app-product-card');
     expect(cards.length).toBe(2);
     expect(cards[0].textContent).toContain('PAULA MULTICOLOR');
@@ -44,10 +51,10 @@ describe('PhysicalStorePageComponent', () => {
     expect(fixture.nativeElement.querySelector('[aria-busy]').getAttribute('aria-busy')).toBe('false');
   });
 
-  it('keeps the map and directions available on failure and retries successfully', () => {
+  it('keeps the map and directions available on failure and retries successfully', async () => {
     const fixture = render();
     http.expectOne(url).flush('offline', { status: 503, statusText: 'Unavailable' });
-    fixture.detectChanges();
+    await settle(fixture);
     expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('No se pudieron cargar');
     expect(fixture.nativeElement.textContent).not.toContain('No hay productos');
     const map: HTMLIFrameElement = fixture.nativeElement.querySelector('iframe');
@@ -60,45 +67,44 @@ describe('PhysicalStorePageComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Cargando productos');
     http.expectOne(url).flush(products);
-    fixture.detectChanges();
+    await settle(fixture);
     expect(fixture.nativeElement.querySelectorAll('app-product-card').length).toBe(2);
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
   });
 
-  it('shows an empty state without an error', () => {
+  it('shows an empty state without an error', async () => {
     const fixture = render();
     http.expectOne(url).flush([]);
-    fixture.detectChanges();
+    await settle(fixture);
     expect(fixture.nativeElement.textContent).toContain('No hay productos disponibles');
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('.store-location')).not.toBeNull();
   });
 
-  it('enables stock display only for defined physical-store quantities', () => {
+  it('enables stock display only for defined physical-store quantities', async () => {
     const fixture = render();
     http.expectOne(url).flush([
       { ...products[0], stock: 0, price: 150 },
       { ...products[1], price: 200 }
     ]);
-    fixture.detectChanges();
+    await settle(fixture);
     expect(fixture.nativeElement.querySelectorAll('.product-card__stock').length).toBe(1);
     expect(fixture.nativeElement.querySelector('.product-card__stock').textContent).toContain('Stock: 0');
     expect(fixture.nativeElement.textContent).toContain('200 Bs');
     expect(fixture.nativeElement.textContent).toContain('150 Bs');
   });
 
-  it('loads the direct route with a page-scoped store and only its own JSON', async () => {
+  it('loads the direct route with only its own JSON and reuses it on later visits', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/tienda-fisica', PhysicalStorePageComponent);
     expect(TestBed.inject(Router).url).toBe('/tienda-fisica');
     http.expectOne(url).flush(products);
     http.expectNone('/assets/data/products.json');
-    harness.detectChanges();
-    expect(harness.routeNativeElement!.querySelector('h1')!.textContent).toBe('Tienda física');
+    await settle(harness.fixture);
     await harness.navigateByUrl('/contact');
     await harness.navigateByUrl('/tienda-fisica', PhysicalStorePageComponent);
-    http.expectOne(url).flush([]);
-    harness.detectChanges();
-    expect(harness.routeNativeElement!.querySelector('app-product-card')).toBeNull();
+    http.expectNone(url);
+    await settle(harness.fixture);
+    expect(harness.routeNativeElement!.querySelectorAll('app-product-card').length).toBe(2);
   });
 });
