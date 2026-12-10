@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProductCategory } from '../../models/product';
+import { ProductCategory } from '../../../../shared/domain/product.model';
 
 @Component({
   selector: 'app-product-filters',
@@ -11,7 +11,7 @@ import { ProductCategory } from '../../models/product';
 export class ProductFilters {
   searchTerm = input<string>('');
   selectedCategory = input<ProductCategory>('Carteras');
-  categories = input<ProductCategory[]>([]);
+  categories = input<readonly ProductCategory[]>([]);
 
   searchTermChange = output<string>();
   categoryChange = output<ProductCategory>();

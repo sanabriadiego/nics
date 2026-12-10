@@ -1,0 +1,69 @@
+<a class="back-link" [routerLink]="backLink()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  {{ backLabel() }}
+</a>
+@if (productResource.isLoading()) {
+  <p class="page-state" role="status">Cargando producto...</p>
+} @else if (productResource.error()) {
+  <div class="page-state" role="alert">
+    <p>No se pudo cargar el producto.</p>
+    <button type="button" (click)="retry()">Reintentar</button>
+  </div>
+} @else if (product(); as product) {
+  <article class="product-detail">
+    <app-product-gallery [product]="product" [detail]="true" />
+    <div class="product-detail__information">
+      <p class="eyebrow">{{ product.category }}{{ product.material ? ' · ' + product.material : '' }}</p>
+      <h1>{{ product.name }}</h1>
+      @if (product.description) { <p class="description">{{ product.description }}</p> }
+      @for (variant of product.variants ?? []; track variant.label) {
+        <section class="variant">
+          <h2>{{ variant.label }}: {{ variant.price | bsPrice }}</h2>
+          @if (variant.measurements?.length) {
+            <h3>Medidas</h3>
+            <dl>
+              @for (measurement of variant.measurements; track $index) {
+                <div><dt>{{ measurement.label }}</dt><dd>{{ measurement.value }}</dd></div>
+              }
+            </dl>
+          }
+        </section>
+      } @empty {
+        @if (product.price !== undefined) { <p class="price price-tag">{{ product.price | bsPrice }}</p> }
+      }
+      @if (product.measurementGroups?.length) {
+        <section class="measurements">
+          <h2>Medidas</h2>
+          @for (group of product.measurementGroups; track $index) {
+            @if (group.title) { <h3>{{ group.title }}</h3> }
+            <dl>
+              @for (measurement of group.measurements; track $index) {
+                <div><dt>{{ measurement.label }}</dt><dd>{{ measurement.value }}</dd></div>
+              }
+            </dl>
+          }
+        </section>
+      }
+      @if (isPhysicalStore() && product.stock !== undefined) {
+        <p class="stock">Stock: {{ product.stock }}</p>
+        @if (product.stock === 1 || product.stock === 2) {
+          <span class="low-stock">{{ product.stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}</span>
+        }
+      }
+      @if (whatsappLink(); as link) {
+        <a class="whatsapp-cta btn btn--primary btn--block" [href]="link" target="_blank" rel="noopener noreferrer">
+          Consultar por WhatsApp<span class="sr-only"> (abre en otra pestaña)</span>
+        </a>
+      }
+      <ul class="perks">
+        <li>Tejida a mano en Santa Cruz</li>
+        <li>Consulta colores y disponibilidad</li>
+      </ul>
+    </div>
+  </article>
+} @else {
+  <div class="page-state">
+    <h1>Producto no encontrado</h1>
+    <p>Este producto no está disponible en esta sección.</p>
+  </div>
+}

@@ -1,30 +1,41 @@
-<h1 class="catalog-title">Catálogo</h1>
+<header class="page-header">
+  <p class="eyebrow">Tejido a mano en Bolivia</p>
+  <h1>Catálogo</h1>
+  <p>Carteras y accesorios hechos punto a punto. Elige tu modelo y pídelo en el color que prefieras.</p>
+</header>
 
 <app-product-filters
-  [searchTerm]="productStore.searchTerm()"
-  [selectedCategory]="productStore.selectedCategory()"
-  [categories]="productStore.categories"
-  (searchTermChange)="productStore.setSearchTerm($event)"
-  (categoryChange)="productStore.setSelectedCategory($event)"
-  (clearFilters)="productStore.clearFilters()"
+  [searchTerm]="searchTerm()"
+  [selectedCategory]="selectedCategory()"
+  [categories]="categories"
+  (searchTermChange)="setSearchTerm($event)"
+  (categoryChange)="setCategory($event)"
+  (clearFilters)="clearSearch()"
 />
 
 <div role="status">
   @if (productStore.loading()) {
     <p class="page-state">Cargando productos...</p>
-  } @else if (!productStore.error() && productStore.filteredProducts().length === 0) {
+  } @else if (!productStore.error() && filteredProducts().length === 0) {
     <p class="page-state">No se encontraron productos.</p>
   }
 </div>
 
 <div role="alert">
   @if (productStore.error(); as error) {
-    <p class="page-state page-state--error">{{ error }}</p>
+    <div class="page-state page-state--error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="productStore.reload()">Reintentar</button>
+    </div>
   }
 </div>
 
+@if (!productStore.loading() && filteredProducts().length) {
+  <p class="results-count">{{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'pieza' : 'piezas' }}</p>
+}
+
 <section class="products-grid">
-  @for (product of productStore.filteredProducts(); track product.id) {
+  @for (product of filteredProducts(); track product.id) {
     <app-product-card
       [product]="product"
     />

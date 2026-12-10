@@ -1,0 +1,9 @@
+@if (messages.length) {
+  <div class="announcement" role="note" aria-label="Avisos">
+    <ul>
+      @for (message of messages; track message; let first = $first) {
+        <li [class.announcement__extra]="!first">{{ message }}</li>
+      }
+    </ul>
+  </div>
+}

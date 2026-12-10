@@ -1,45 +1,105 @@
 <section class="hero">
   <div class="hero__content">
-    <h1>Carteras y accesorios tejidos a mano</h1>
+    <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+    <h1>
+      {{ content.hero.titleLead }}
+      <span class="script">{{ content.hero.titleAccent }}</span>
+    </h1>
+    <p class="hero__text">{{ content.hero.text }}</p>
 
-    <p>
-      NICS es un atelier que diseña y elabora piezas tejidas a mano en material trapillo, cola de rata o seda. Combina tradición y estilo contemporáneo. Cada pieza es única, inspirada en tendencias y adaptadas a tu estilo.
-    </p>
-
-    <div class="hero__actions-with-sticker">
-      <div class="hero__actions">
-        <a routerLink="/catalog" class="btn btn--primary">
-          Ver catálogo
-        </a>
-
-        <a routerLink="/contact" class="btn btn--secondary">
-          Contáctanos
-        </a>
-      </div>
-      <img class="hero__sticker" src="/assets/images/hero/sticker_nbg.png" alt="NICS: hecho a mano, tejidos a crochet" width="1080" height="1075" />
+    <div class="hero__actions">
+      <a [routerLink]="paths.catalog" class="btn btn--primary">Ver catálogo</a>
+      <a [routerLink]="paths.contact" class="btn btn--outline">Contáctanos</a>
     </div>
   </div>
 
-  <app-hero-carousel />
+  <div class="hero__media">
+    <span class="blob" aria-hidden="true"></span>
+    <app-hero-carousel />
+    <img class="hero__sticker" src="/assets/images/hero/sticker_nbg.png" alt="NICS: hecho a mano, tejidos a crochet" width="1080" height="1075" />
+  </div>
 </section>
 
-<section class="home-section">
-  <h2>¿Por qué elegirnos?</h2>
+<section class="featured" aria-labelledby="featured-title">
+  <header class="section-head">
+    <p class="eyebrow">{{ content.featured.eyebrow }}</p>
+    <h2 id="featured-title">{{ content.featured.title }}</h2>
+  </header>
 
-  <div class="benefits">
-    <article>
-      <h3>Hechas a mano</h3>
-      <p>Cada pieza es elaborada con cuidado y dedicación.</p>
-    </article>
+  @if (featured().length) {
+    <div class="featured__grid">
+      @for (product of featured(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
 
-    <article>
-      <h3>Diseños únicos</h3>
-      <p>Modelos con identidad propia, pensados para destacar.</p>
-    </article>
+  <div class="featured__more">
+    <a [routerLink]="paths.catalog" class="link-caps">Ver todo el catálogo</a>
+  </div>
+</section>
 
-    <article>
-      <h3>Materiales seleccionados</h3>
-      <p>Priorizamos calidad, textura y durabilidad.</p>
-    </article>
+<section class="story bleed" aria-labelledby="story-title">
+  <div class="story__inner">
+    <figure class="story__media">
+      <span class="blob blob--story" aria-hidden="true"></span>
+      <img [src]="content.story.image" [alt]="content.story.imageAlt" width="810" height="1080" loading="lazy" />
+    </figure>
+
+    <div class="story__content">
+      <p class="eyebrow">{{ content.story.eyebrow }}</p>
+      <h2 id="story-title">{{ content.story.title }}</h2>
+      <p>{{ content.story.text }}</p>
+      <p class="story__signature script">{{ content.story.signature }}</p>
+
+      <h3 class="story__colors-title">{{ content.story.colorsTitle }}</h3>
+      <ul class="swatches">
+        @for (color of content.story.colors; track color.name) {
+          <li>
+            <span class="swatches__dot" [style.background]="color.value" aria-hidden="true"></span>
+            {{ color.name }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" aria-labelledby="benefits-title">
+  <h2 id="benefits-title" class="section-title">¿Por qué elegirnos?</h2>
+  <div class="benefits__grid">
+    @for (benefit of content.benefits; track benefit.title) {
+      <article>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          @switch (benefit.icon) {
+            @case ('hand') {
+              <path d="M17 26V12a3 3 0 0 1 6 0v11M23 22V9a3 3 0 0 1 6 0v13M29 22v-9a3 3 0 0 1 6 0v15c0 8-5 13-12 13-5 0-8-2-11-7l-4-7a3 3 0 0 1 5-3l3 4"/>
+            }
+            @case ('spark') {
+              <path d="M24 6l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM38 32l1.5 4.5L44 38l-4.5 1.5L38 44l-1.5-4.5L32 38l4.5-1.5z"/>
+            }
+            @default {
+              <circle cx="20" cy="22" r="11"/><path d="M12 15c6 2 11 7 13 14M10 24c5 0 10 3 13 8M28 14c-4 2-7 6-8 12M31 22c8 4 9 12 9 20"/>
+            }
+          }
+        </svg>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.text }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="cta bleed" aria-labelledby="cta-title">
+  <p class="script cta__accent">hecho para ti</p>
+  <h2 id="cta-title">{{ content.cta.title }}</h2>
+  <p>{{ content.cta.text }}</p>
+  <div class="cta__actions">
+    <a class="btn btn--light" [href]="whatsappLink" target="_blank" rel="noopener">
+      Pedir por WhatsApp<span class="sr-only"> (abre en otra pestaña)</span>
+    </a>
+    <a class="btn cta__secondary" [href]="instagramUrl" target="_blank" rel="noopener">
+      Ver Instagram<span class="sr-only"> (abre en otra pestaña)</span>
+    </a>
   </div>
 </section>

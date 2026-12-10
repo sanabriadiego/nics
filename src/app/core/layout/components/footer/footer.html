@@ -1,3 +1,54 @@
 <footer class="footer">
-  <p>© 2026 NICS.</p>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a class="footer__logo" [routerLink]="paths.home">{{ site.brandName }}</a>
+      <p>{{ site.description }}</p>
+      <p class="footer__signature script">Hecho a mano con amor</p>
+    </div>
+
+    <nav class="footer__column" aria-label="Secciones">
+      <h2>Explora</h2>
+      <ul>
+        <li><a [routerLink]="paths.home">Inicio</a></li>
+        <li><a [routerLink]="paths.catalog">Catálogo</a></li>
+        <li><a [routerLink]="paths.physicalStore">Tienda física</a></li>
+        <li><a [routerLink]="paths.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__column">
+      <h2>Visítanos</h2>
+      <ul>
+        <li>{{ site.physicalStore.name }}</li>
+        <li>{{ site.location }}</li>
+        <li>{{ site.openingHours }}</li>
+        <li>
+          <a [href]="site.physicalStore.directionsUrl" target="_blank" rel="noopener">
+            Cómo llegar<span class="sr-only"> (abre en otra pestaña)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__column">
+      <h2>Escríbenos</h2>
+      <ul>
+        <li>
+          <a [href]="whatsappLink" target="_blank" rel="noopener">
+            WhatsApp {{ site.whatsapp.display }}<span class="sr-only"> (abre en otra pestaña)</span>
+          </a>
+        </li>
+        <li>
+          <a [href]="site.instagram.url" target="_blank" rel="noopener">
+            Instagram &#64;{{ site.instagram.handle }}<span class="sr-only"> (abre en otra pestaña)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© {{ year }} {{ site.brandName }}. Todos los derechos reservados.</p>
+    <p>Tejido a mano en Bolivia</p>
+  </div>
 </footer>

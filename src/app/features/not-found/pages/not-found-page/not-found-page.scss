@@ -1,0 +1,22 @@
+.not-found {
+  max-width: 36rem;
+  margin: clamp(24px, 6vw, 72px) auto;
+  text-align: center;
+
+  h1 { margin: 0 0 var(--space-3); font-size: var(--text-3xl); }
+  p { margin: 0 0 var(--space-6); color: var(--color-muted); }
+}
+
+.not-found .not-found__code {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}

@@ -1,71 +1,39 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { ProductRepository } from '../repositories/product.repository';
-import { Product, ProductCategory } from '../models/product';
+import { computed, inject, Injectable } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { ProductRepository } from '../../../shared/domain/product.repository';
+import { Product, ProductCategory } from '../../../shared/domain/product.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+/**
+ * Datos de la página de Catálogo. Los filtros ya no viven aquí: están en la URL
+ * (`?categoria=…&q=…`) y la página los aplica con `filterProducts`.
+ */
+@Injectable()
 export class ProductStore {
   private readonly productRepository = inject(ProductRepository);
 
-  private readonly productsSignal = signal<Product[]>([]);
-  private readonly loadingSignal = signal(false);
-  private readonly errorSignal = signal<string | null>(null);
-
-  private readonly searchTermSignal = signal('');
-  private readonly selectedCategorySignal = signal<ProductCategory>('Carteras');
-
-  readonly products = this.productsSignal.asReadonly();
-  readonly loading = this.loadingSignal.asReadonly();
-  readonly error = this.errorSignal.asReadonly();
-
-  readonly searchTerm = this.searchTermSignal.asReadonly();
-  readonly selectedCategory = this.selectedCategorySignal.asReadonly();
-
-  readonly categories: ProductCategory[] = ['Carteras', 'Accesorios'];
-
-  readonly filteredProducts = computed(() => {
-    const searchTerm = this.searchTerm().toLowerCase().trim();
-    const selectedCategory = this.selectedCategory();
-
-    return this.products().filter(product => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchTerm) ||
-        (product.description ?? '').toLowerCase().includes(searchTerm);
-
-      const matchesCategory =
-        product.category === selectedCategory;
-
-      return matchesSearch && matchesCategory;
-    }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  private readonly productsResource = rxResource({
+    stream: () => this.productRepository.getAll('catalog').pipe(
+      map(products => products.map(product => ({ ...product, isFeatured: product.isFeatured ?? false })))
+    )
   });
 
-  loadProducts(): void {
-    this.loadingSignal.set(true);
-    this.errorSignal.set(null);
+  readonly products = computed<Product[]>(() =>
+    this.productsResource.hasValue() ? this.productsResource.value() : []);
+  readonly loading = this.productsResource.isLoading;
+  readonly error = computed(() => this.productsResource.error() ? 'No se pudieron cargar los productos.' : null);
 
-    this.productRepository.getProducts().subscribe({
-      next: products => {
-        this.productsSignal.set(products.map(product => ({ ...product, isFeatured: product.isFeatured ?? false })));
-        this.loadingSignal.set(false);
-      },
-      error: () => {
-        this.errorSignal.set('No se pudieron cargar los productos.');
-        this.loadingSignal.set(false);
-      }
-    });
+  reload(): void {
+    this.productsResource.reload();
   }
+}
 
-  setSearchTerm(searchTerm: string): void {
-    this.searchTermSignal.set(searchTerm);
-  }
-
-  setSelectedCategory(category: ProductCategory): void {
-    this.selectedCategorySignal.set(category);
-    this.clearFilters();
-  }
-
-  clearFilters(): void {
-    this.searchTermSignal.set('');
-  }
+/** Productos de una categoría cuyo nombre o descripción contienen el texto, ordenados por nombre. */
+export function filterProducts(products: readonly Product[], category: ProductCategory, searchTerm: string): Product[] {
+  const term = searchTerm.toLowerCase().trim();
+  return products
+    .filter(product => product.category === category && (
+      product.name.toLowerCase().includes(term) ||
+      (product.description ?? '').toLowerCase().includes(term)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }

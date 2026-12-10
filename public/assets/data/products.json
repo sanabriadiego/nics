@@ -70,24 +70,10 @@
     "category": "Carteras",
     "imageUrl": "/assets/images/catalogo/niki/niki_portada.jpeg",
     "description": "Cartera con asas redondas, correa larga y flecos laterales. Disponible en tamaños Baby y Mid.",
-    "priceOptions": [
+    "variants": [
       {
         "label": "Baby Niki",
-        "price": 130
-      },
-      {
-        "label": "Mid Niki",
-        "price": 170
-      }
-    ],
-    "galleryImageUrls": [
-      "/assets/images/catalogo/niki/niki1.jpg",
-      "/assets/images/catalogo/niki/niki2.jpg",
-      "/assets/images/catalogo/niki/niki3.jpg"
-    ],
-    "measurementGroups": [
-      {
-        "title": "Baby Niki",
+        "price": 130,
         "measurements": [
           {
             "label": "Tamaño",
@@ -100,7 +86,8 @@
         ]
       },
       {
-        "title": "Mid Niki",
+        "label": "Mid Niki",
+        "price": 170,
         "measurements": [
           {
             "label": "Tamaño",
@@ -112,6 +99,11 @@
           }
         ]
       }
+    ],
+    "galleryImageUrls": [
+      "/assets/images/catalogo/niki/niki1.jpg",
+      "/assets/images/catalogo/niki/niki2.jpg",
+      "/assets/images/catalogo/niki/niki3.jpg"
     ]
   },
   {

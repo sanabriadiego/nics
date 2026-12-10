@@ -1,11 +1,11 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 
 @Component({
   selector: 'app-hero-carousel',
   templateUrl: './hero-carousel.html',
   styleUrl: './hero-carousel.scss',
 })
-export class HeroCarousel implements OnInit, OnDestroy {
+export class HeroCarousel implements OnDestroy {
   readonly slides = [
     { src: '/assets/images/hero/hero1.jpeg', alt: 'Cartera negra NICS con flecos, llevada al hombro al atardecer' },
     { src: '/assets/images/hero/hero2.jpeg', alt: 'Cartera marrón NICS de tejido calado sobre una mesa en el jardín' },
@@ -18,8 +18,10 @@ export class HeroCarousel implements OnInit, OnDestroy {
   private timer?: ReturnType<typeof setInterval>;
   private touchStart: { x: number; y: number } | null = null;
 
-  ngOnInit(): void {
-    this.startTimer();
+  constructor() {
+    // afterNextRender solo se ejecuta en el navegador: durante el prerender no hay
+    // pestaña visible ni tiempo que pasar, así que el carrusel no debe arrancar allí.
+    afterNextRender(() => this.startTimer());
   }
 
   ngOnDestroy(): void {
