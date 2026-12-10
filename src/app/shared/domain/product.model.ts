@@ -53,3 +53,14 @@ export function priceRange(product: Product): { min: number; max: number } | nul
 export function sortProductsByName(products: readonly Product[]): Product[] {
   return [...products].sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }
+
+/** Categoría en minúsculas para usarla en la URL: `Accesorios` → `accesorios`. */
+export function categorySlug(category: ProductCategory): string {
+  return category.toLowerCase();
+}
+
+/** Inverso de `categorySlug`; devuelve `undefined` si el texto no es una categoría conocida. */
+export function categoryFromSlug(slug: string | null | undefined): ProductCategory | undefined {
+  const normalized = slug?.trim().toLowerCase();
+  return PRODUCT_CATEGORIES.find(category => categorySlug(category) === normalized);
+}

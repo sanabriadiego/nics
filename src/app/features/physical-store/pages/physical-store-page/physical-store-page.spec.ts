@@ -101,7 +101,7 @@ describe('PhysicalStorePageComponent', () => {
     http.expectOne(url).flush(products);
     http.expectNone('/assets/data/products.json');
     await settle(harness.fixture);
-    await harness.navigateByUrl('/contact');
+    await harness.navigateByUrl('/contacto');
     await harness.navigateByUrl('/tienda-fisica', PhysicalStorePageComponent);
     http.expectNone(url);
     await settle(harness.fixture);

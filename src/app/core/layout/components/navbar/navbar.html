@@ -1,22 +1,22 @@
 <header class="navbar">
-  <a class="navbar__brand" routerLink="/">
+  <a class="navbar__brand" [routerLink]="paths.home">
     NICS
   </a>
 
   <nav class="navbar__links">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <a [routerLink]="paths.home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
       Inicio
     </a>
 
-    <a routerLink="/catalog" routerLinkActive="active">
+    <a [routerLink]="paths.catalog" routerLinkActive="active">
       Catálogo
     </a>
 
-    <a routerLink="/tienda-fisica" routerLinkActive="active">
+    <a [routerLink]="paths.physicalStore" routerLinkActive="active">
       Tienda física
     </a>
 
-    <a routerLink="/contact" routerLinkActive="active">
+    <a [routerLink]="paths.contact" routerLinkActive="active">
       Contacto
     </a>
   </nav>

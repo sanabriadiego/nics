@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { APP_PATHS } from '../../../routing/app-paths';
 
 @Component({
   selector: 'app-navbar',
@@ -10,4 +11,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar {}
+export class Navbar {
+  readonly paths = APP_PATHS;
+}

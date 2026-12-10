@@ -1,5 +1,5 @@
 <header class="store-header">
-  <p>Descubre los productos disponibles para ver y comprar presencialmente en Al Estilo Gaby</p>
+  <p>Descubre los productos disponibles para ver y comprar presencialmente en {{ site.physicalStore.name }}</p>
 </header>
 
 <section aria-label="Productos disponibles en tienda" [attr.aria-busy]="store.loading()">
@@ -15,7 +15,7 @@
   } @else {
     <div class="products-grid">
       @for (product of store.products(); track product.id) {
-        <app-product-card [product]="product" [showStock]="true" detailBase="/tienda-fisica" />
+        <app-product-card [product]="product" [showStock]="true" [detailBase]="paths.physicalStore" />
       }
     </div>
   }
@@ -23,13 +23,13 @@
 
 <section class="store-location" aria-labelledby="store-location-title">
   <div class="store-location__header">
-    <h2 id="store-location-title">Encuéntranos en Al Estilo Gaby</h2>
-    <a class="directions" href="https://maps.app.goo.gl/Auw7qbsYgDVBFMmVA"
+    <h2 id="store-location-title">Encuéntranos en {{ site.physicalStore.name }}</h2>
+    <a class="directions" [href]="site.physicalStore.directionsUrl"
       target="_blank" rel="noopener noreferrer">Cómo llegar<span class="sr-only"> (abre en otra pestaña)</span></a>
   </div>
   <iframe
-    title="Ubicación de Al Estilo Gaby en Google Maps"
-    src="https://maps.google.com/maps?q=-17.8008682,-63.1693207&amp;z=17&amp;output=embed"
+    [title]="'Ubicación de ' + site.physicalStore.name + ' en Google Maps'"
+    [src]="mapUrl"
     loading="lazy"
     referrerpolicy="no-referrer-when-downgrade"
     allowfullscreen>

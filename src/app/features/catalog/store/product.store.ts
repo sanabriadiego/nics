@@ -1,12 +1,12 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { ProductRepository } from '../../../shared/domain/product.repository';
-import { PRODUCT_CATEGORIES, Product, ProductCategory } from '../../../shared/domain/product.model';
+import { Product, ProductCategory } from '../../../shared/domain/product.model';
 
 /**
- * Estado de la página de Catálogo. Se provee en el propio componente, así cada visita
- * empieza con los filtros por defecto; los datos vienen de la caché del repositorio.
+ * Datos de la página de Catálogo. Los filtros ya no viven aquí: están en la URL
+ * (`?categoria=…&q=…`) y la página los aplica con `filterProducts`.
  */
 @Injectable()
 export class ProductStore {
@@ -18,49 +18,22 @@ export class ProductStore {
     )
   });
 
-  private readonly searchTermSignal = signal('');
-  private readonly selectedCategorySignal = signal<ProductCategory>('Carteras');
-
   readonly products = computed<Product[]>(() =>
     this.productsResource.hasValue() ? this.productsResource.value() : []);
   readonly loading = this.productsResource.isLoading;
   readonly error = computed(() => this.productsResource.error() ? 'No se pudieron cargar los productos.' : null);
 
-  readonly searchTerm = this.searchTermSignal.asReadonly();
-  readonly selectedCategory = this.selectedCategorySignal.asReadonly();
-
-  readonly categories = PRODUCT_CATEGORIES;
-
-  readonly filteredProducts = computed(() => {
-    const searchTerm = this.searchTerm().toLowerCase().trim();
-    const selectedCategory = this.selectedCategory();
-
-    return this.products().filter(product => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchTerm) ||
-        (product.description ?? '').toLowerCase().includes(searchTerm);
-
-      const matchesCategory =
-        product.category === selectedCategory;
-
-      return matchesSearch && matchesCategory;
-    }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
-  });
-
   reload(): void {
     this.productsResource.reload();
   }
+}
 
-  setSearchTerm(searchTerm: string): void {
-    this.searchTermSignal.set(searchTerm);
-  }
-
-  setSelectedCategory(category: ProductCategory): void {
-    this.selectedCategorySignal.set(category);
-    this.clearFilters();
-  }
-
-  clearFilters(): void {
-    this.searchTermSignal.set('');
-  }
+/** Productos de una categoría cuyo nombre o descripción contienen el texto, ordenados por nombre. */
+export function filterProducts(products: readonly Product[], category: ProductCategory, searchTerm: string): Product[] {
+  const term = searchTerm.toLowerCase().trim();
+  return products
+    .filter(product => product.category === category && (
+      product.name.toLowerCase().includes(term) ||
+      (product.description ?? '').toLowerCase().includes(term)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }

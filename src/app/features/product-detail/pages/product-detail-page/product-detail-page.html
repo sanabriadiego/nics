@@ -46,6 +46,11 @@
           <span class="low-stock">{{ product.stock === 1 ? '¡Última unidad!' : 'Últimas unidades' }}</span>
         }
       }
+      @if (whatsappLink(); as link) {
+        <a class="whatsapp-cta" [href]="link" target="_blank" rel="noopener noreferrer">
+          Consultar por WhatsApp<span class="sr-only"> (abre en otra pestaña)</span>
+        </a>
+      }
     </div>
   </article>
 } @else {

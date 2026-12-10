@@ -60,7 +60,7 @@ describe('ProductCardComponent', () => {
   });
   it('links the image and content to the correct section without nesting controls', () => {
     const fixture = render();
-    expect(fixture.nativeElement.querySelector('.product-card__content').getAttribute('href')).toBe('/catalog/bag-grecia');
+    expect(fixture.nativeElement.querySelector('.product-card__content').getAttribute('href')).toBe('/catalogo/bag-grecia');
     fixture.componentRef.setInput('detailBase', '/tienda-fisica');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.gallery__image-link').getAttribute('href')).toBe('/tienda-fisica/bag-grecia');
