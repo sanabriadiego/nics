@@ -13,6 +13,7 @@ export const routes: Routes = [
   {
     path: 'catalogo',
     title: 'Catálogo',
+    data: { description: 'Carteras y accesorios tejidos a mano por NICS: modelos, medidas y precios.' },
     loadComponent: () =>
       import('./features/catalog/pages/catalog-page/catalog-page').then(m => m.CatalogPageComponent)
   },
@@ -25,6 +26,7 @@ export const routes: Routes = [
   {
     path: 'tienda-fisica',
     title: 'Tienda física',
+    data: { description: 'Productos de NICS disponibles para ver y comprar en Al Estilo Gaby, Santa Cruz.' },
     loadComponent: () =>
       import('./features/physical-store/pages/physical-store-page/physical-store-page')
         .then(m => m.PhysicalStorePageComponent)
@@ -38,6 +40,7 @@ export const routes: Routes = [
   {
     path: 'contacto',
     title: 'Contacto',
+    data: { description: 'Escríbenos por WhatsApp o Instagram para consultas y pedidos personalizados de NICS.' },
     loadComponent: () => import('./features/contact/pages/contact-page/contact-page').then(m => m.ContactPage)
   },
 

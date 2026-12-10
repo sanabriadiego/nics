@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { appTitleStrategy } from '../../../../app.config';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
@@ -42,6 +42,7 @@ describe('ProductDetailPageComponent', () => {
     expect(harness.routeNativeElement!.querySelector('.stock')).toBeNull();
     expect(harness.routeNativeElement!.querySelector('.back-link')!.getAttribute('href')).toBe('/catalogo');
     expect(TestBed.inject(Title).getTitle()).toBe('Niki · NICS');
+    expect(TestBed.inject(Meta).getTag('name="description"')!.content).toBe('Cartera tejida');
     const whatsapp = harness.routeNativeElement!.querySelector<HTMLAnchorElement>('.whatsapp-cta')!;
     expect(whatsapp.href).toContain('https://wa.me/59175631801?text=');
     expect(decodeURIComponent(whatsapp.href)).toContain('me interesa «Niki» que vi en el catálogo de NICS');

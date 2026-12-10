@@ -4,6 +4,15 @@ import { InjectionToken } from '@angular/core';
 export interface SiteConfig {
   brandName: string;
   tagline: string;
+  /** Descripción por defecto para buscadores y vistas previas. */
+  description: string;
+  /**
+   * Dirección pública del sitio, p. ej. `https://nics.bo`. Mientras sea `null` no se
+   * generan `og:url`, `og:image` ni la URL canónica, que necesitan direcciones absolutas.
+   */
+  siteUrl: string | null;
+  /** Imagen para la vista previa de las páginas que no tienen una propia. */
+  defaultShareImage: string;
   whatsapp: { number: string; display: string };
   instagram: { handle: string; url: string };
   location: string;
@@ -18,6 +27,9 @@ export interface SiteConfig {
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandName: 'NICS',
   tagline: 'Carteras tejidas a mano',
+  description: 'NICS es un atelier que diseña y elabora carteras y accesorios tejidos a mano en Santa Cruz, Bolivia.',
+  siteUrl: null,
+  defaultShareImage: '/assets/images/hero/hero1.jpeg',
   whatsapp: { number: '59175631801', display: '+591 75631801' },
   instagram: { handle: 'nics.bo', url: 'https://www.instagram.com/nics.bo/' },
   location: 'Santa Cruz, Bolivia',

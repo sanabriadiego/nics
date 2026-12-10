@@ -1,12 +1,12 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ProductRepository, ProductSource } from '../../../../shared/domain/product.repository';
 import { ProductGalleryComponent } from '../../../../shared/ui/product-gallery/product-gallery';
 import { BsPricePipe } from '../../../../shared/pipes/bs-price.pipe';
 import { SITE_CONFIG, whatsappUrl } from '../../../../core/config/site-config';
 import { APP_PATHS } from '../../../../core/routing/app-paths';
-import { PageTitle } from '../../../../core/routing/page-title';
+import { Seo } from '../../../../core/seo/seo';
 
 @Component({
   selector: 'app-product-detail-page',
@@ -42,11 +42,15 @@ export class ProductDetailPageComponent {
   });
 
   constructor() {
-    // La ruta pone «Producto · NICS»; cuando llega el producto, lo cambiamos por su nombre.
-    const pageTitle = inject(PageTitle);
+    // La ruta pone «Producto · NICS»; cuando llega el producto usamos su nombre, su
+    // descripción y su foto de portada (también en el HTML prerenderizado).
+    const seo = inject(Seo);
+    const router = inject(Router);
     effect(() => {
       const product = this.product();
-      if (product) pageTitle.set(product.name);
+      if (product) seo.update({
+        title: product.name, description: product.description, image: product.imageUrl, url: router.url
+      });
     });
   }
 
