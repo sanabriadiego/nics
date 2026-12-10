@@ -1,23 +1,40 @@
-<header class="navbar">
-  <a class="navbar__brand" [routerLink]="paths.home">
-    NICS
-  </a>
+<header class="navbar" [class.navbar--open]="menuOpen()" (keydown.escape)="closeMenu()">
+  <div class="navbar__inner">
+    <button class="navbar__toggle" type="button" (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()" aria-controls="menu-principal"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'">
+      <span class="navbar__toggle-bar" aria-hidden="true"></span>
+    </button>
 
-  <nav class="navbar__links">
-    <a [routerLink]="paths.home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Inicio
+    <a class="navbar__brand" [routerLink]="paths.home" (click)="closeMenu()">
+      {{ brandName }}
     </a>
 
-    <a [routerLink]="paths.catalog" routerLinkActive="active">
-      Catálogo
-    </a>
+    <nav class="navbar__links" id="menu-principal" aria-label="Principal" (click)="closeMenu()">
+      <a [routerLink]="paths.home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Inicio
+      </a>
 
-    <a [routerLink]="paths.physicalStore" routerLinkActive="active">
-      Tienda física
-    </a>
+      <a [routerLink]="paths.catalog" routerLinkActive="active">
+        Catálogo
+      </a>
 
-    <a [routerLink]="paths.contact" routerLinkActive="active">
-      Contacto
-    </a>
-  </nav>
+      <a [routerLink]="paths.physicalStore" routerLinkActive="active">
+        Tienda física
+      </a>
+
+      <a [routerLink]="paths.contact" routerLinkActive="active">
+        Contacto
+      </a>
+    </nav>
+
+    <div class="navbar__social">
+      <a [href]="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram de NICS (abre en otra pestaña)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+      </a>
+      <a [href]="whatsappLink" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (abre en otra pestaña)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.1 7.2L4 20l1.3-3.8A8.2 8.2 0 1 1 20 11.6Z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.2-1.6-.9-.8.6a4 4 0 0 1-2-2l.6-.8-.8-1.6-1.3.1"/></svg>
+      </a>
+    </div>
+  </div>
 </header>

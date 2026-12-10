@@ -17,6 +17,8 @@ export interface SiteConfig {
   instagram: { handle: string; url: string };
   location: string;
   openingHours: string;
+  /** Mensajes cortos de la barra superior del sitio. */
+  announcements: string[];
   physicalStore: {
     name: string;
     directionsUrl: string;
@@ -34,6 +36,11 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   instagram: { handle: 'nics.bo', url: 'https://www.instagram.com/nics.bo/' },
   location: 'Santa Cruz, Bolivia',
   openingHours: 'Lunes a sábado · 09:00 a 18:00',
+  announcements: [
+    'Hecho a mano en Santa Cruz, Bolivia',
+    'Pedidos y consultas por WhatsApp',
+    'Piezas a pedido y de entrega inmediata'
+  ],
   physicalStore: {
     name: 'Al Estilo Gaby',
     directionsUrl: 'https://maps.app.goo.gl/Auw7qbsYgDVBFMmVA',

@@ -1,4 +1,7 @@
-<a class="back-link" [routerLink]="backLink()">{{ backLabel() }}</a>
+<a class="back-link" [routerLink]="backLink()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  {{ backLabel() }}
+</a>
 @if (productResource.isLoading()) {
   <p class="page-state" role="status">Cargando producto...</p>
 } @else if (productResource.error()) {
@@ -10,6 +13,7 @@
   <article class="product-detail">
     <app-product-gallery [product]="product" [detail]="true" />
     <div class="product-detail__information">
+      <p class="eyebrow">{{ product.category }}{{ product.material ? ' · ' + product.material : '' }}</p>
       <h1>{{ product.name }}</h1>
       @if (product.description) { <p class="description">{{ product.description }}</p> }
       @for (variant of product.variants ?? []; track variant.label) {
@@ -25,7 +29,7 @@
           }
         </section>
       } @empty {
-        @if (product.price !== undefined) { <p class="price">{{ product.price | bsPrice }}</p> }
+        @if (product.price !== undefined) { <p class="price price-tag">{{ product.price | bsPrice }}</p> }
       }
       @if (product.measurementGroups?.length) {
         <section class="measurements">
@@ -47,13 +51,19 @@
         }
       }
       @if (whatsappLink(); as link) {
-        <a class="whatsapp-cta" [href]="link" target="_blank" rel="noopener noreferrer">
+        <a class="whatsapp-cta btn btn--primary btn--block" [href]="link" target="_blank" rel="noopener noreferrer">
           Consultar por WhatsApp<span class="sr-only"> (abre en otra pestaña)</span>
         </a>
       }
+      <ul class="perks">
+        <li>Tejida a mano en Santa Cruz</li>
+        <li>Consulta colores y disponibilidad</li>
+      </ul>
     </div>
   </article>
 } @else {
-  <h1>Producto no encontrado</h1>
-  <p>Este producto no está disponible en esta sección.</p>
+  <div class="page-state">
+    <h1>Producto no encontrado</h1>
+    <p>Este producto no está disponible en esta sección.</p>
+  </div>
 }

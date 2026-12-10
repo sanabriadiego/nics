@@ -1,5 +1,7 @@
-<header class="store-header">
-  <p>Descubre los productos disponibles para ver y comprar presencialmente en {{ site.physicalStore.name }}</p>
+<header class="page-header store-header">
+  <p class="eyebrow">Visítanos</p>
+  <h1>Tienda física</h1>
+  <p>Descubre los productos disponibles para ver y comprar presencialmente en {{ site.physicalStore.name }}.</p>
 </header>
 
 <section aria-label="Productos disponibles en tienda" [attr.aria-busy]="store.loading()">
@@ -23,8 +25,10 @@
 
 <section class="store-location" aria-labelledby="store-location-title">
   <div class="store-location__header">
+    <p class="script store-location__accent">te esperamos</p>
     <h2 id="store-location-title">Encuéntranos en {{ site.physicalStore.name }}</h2>
-    <a class="directions" [href]="site.physicalStore.directionsUrl"
+    <p class="store-location__meta">{{ site.location }} · {{ site.openingHours }}</p>
+    <a class="directions btn btn--dark" [href]="site.physicalStore.directionsUrl"
       target="_blank" rel="noopener noreferrer">Cómo llegar<span class="sr-only"> (abre en otra pestaña)</span></a>
   </div>
   <iframe

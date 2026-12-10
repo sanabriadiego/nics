@@ -1,4 +1,8 @@
-<h1 class="catalog-title">Catálogo</h1>
+<header class="page-header">
+  <p class="eyebrow">Tejido a mano en Bolivia</p>
+  <h1>Catálogo</h1>
+  <p>Carteras y accesorios hechos punto a punto. Elige tu modelo y pídelo en el color que prefieras.</p>
+</header>
 
 <app-product-filters
   [searchTerm]="searchTerm()"
@@ -25,6 +29,10 @@
     </div>
   }
 </div>
+
+@if (!productStore.loading() && filteredProducts().length) {
+  <p class="results-count">{{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'pieza' : 'piezas' }}</p>
+}
 
 <section class="products-grid">
   @for (product of filteredProducts(); track product.id) {
