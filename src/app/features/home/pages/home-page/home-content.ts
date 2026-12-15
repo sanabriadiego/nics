@@ -15,7 +15,7 @@ export const HOME_CONTENT = {
     title: 'Tejidos en cola de rata, trapillo y seda',
     text: 'Cada pieza nace punto a punto en nuestro taller de Santa Cruz. Elegimos materiales con buena textura y caída, y cuidamos cada costura para que tu cartera dure.',
     signature: 'Apoyando la industria boliviana',
-    image: '/assets/images/catalogo/vicky/vicky2.jpeg',
+    image: '/assets/images/home/nuestro-oficio.jpeg',
     imageAlt: 'Cartera Vicky de NICS en tejido calado color caki, llevada al hombro en la playa',
     colorsTitle: 'Colores disponibles',
     colors: [
