@@ -2,12 +2,14 @@
 //
 // Por cada original `images-src/<carpeta>/<nombre>.<png|jpg|jpeg|webp>` escribe en
 // `public/assets/images/<carpeta>/`:
-//   - `<nombre>.jpg`    → hasta 1200 px de lado, para la foto grande y para compartir.
-//   - `<nombre>-sm.jpg` → hasta 480 px de lado, para tarjetas y miniaturas.
+//   - `<nombre>.jpg`    → hasta 1200 px de ancho, para la foto grande y para compartir.
+//   - `<nombre>-sm.jpg` → hasta 480 px de ancho, para tarjetas y miniaturas.
+// Se limita el ancho (no el lado mayor) porque el sitio anuncia esos anchos al navegador en `srcset`.
 // En los JSON se escribe siempre la ruta de `<nombre>.jpg`.
 //
 // Solo regenera lo que cambió y borra los `.jpg` generados cuyo original ya no existe.
 // Uso: `npm run images` (también corre solo antes de `npm start` y `npm run build`).
+// `npm run images -- --force` regenera todo, por ejemplo tras cambiar tamaños o calidad.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -16,9 +18,10 @@ const SOURCE_DIR = 'images-src';
 const OUTPUT_DIR = 'public/assets/images';
 const SOURCE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 const VARIANTS = [
-  { suffix: '', size: 1200, quality: 78 },
-  { suffix: '-sm', size: 480, quality: 75 }
+  { suffix: '', width: 1200, quality: 80 },
+  { suffix: '-sm', width: 480, quality: 78 }
 ];
+const FORCE = process.argv.includes('--force');
 
 const sources = fs.readdirSync(SOURCE_DIR, { recursive: true })
   .map(file => path.join(SOURCE_DIR, file))
@@ -38,12 +41,12 @@ for (const source of sources) {
 }
 
 let written = 0;
-for (const [output, { source, size, quality }] of expected) {
-  if (fs.existsSync(output) && fs.statSync(output).mtimeMs >= fs.statSync(source).mtimeMs) continue;
+for (const [output, { source, width, quality }] of expected) {
+  if (!FORCE && fs.existsSync(output) && fs.statSync(output).mtimeMs >= fs.statSync(source).mtimeMs) continue;
   fs.mkdirSync(path.dirname(output), { recursive: true });
   await sharp(source)
     .rotate()
-    .resize(size, size, { fit: 'inside', withoutEnlargement: true })
+    .resize({ width, withoutEnlargement: true })
     .flatten({ background: '#ffffff' })
     .jpeg({ quality, mozjpeg: true })
     .toFile(output);

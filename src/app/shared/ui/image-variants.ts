@@ -1,6 +1,6 @@
 /**
  * Las fotos de producto y de portada se publican en dos tamaños (ver `scripts/optimize-images.mjs`):
- * `<nombre>.jpg` (hasta 1200 px) y `<nombre>-sm.jpg` (hasta 480 px). Los JSON guardan la grande.
+ * `<nombre>.jpg` (hasta 1200 px de ancho) y `<nombre>-sm.jpg` (hasta 480 px de ancho). Los JSON guardan la grande.
  */
 const LARGE_WIDTH = 1200;
 const SMALL_WIDTH = 480;
