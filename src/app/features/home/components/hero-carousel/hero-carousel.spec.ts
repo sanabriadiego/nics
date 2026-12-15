@@ -21,7 +21,7 @@ describe('HeroCarousel', () => {
     const fixture = render();
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelectorAll('img').length).toBe(9);
-    expect(root.querySelector('img')!.getAttribute('src')).toBe('/assets/images/hero/hero1.jpeg');
+    expect(root.querySelector('img')!.getAttribute('src')).toBe('/assets/images/hero/hero1.jpg');
     expect(root.querySelectorAll('[aria-roledescription="diapositiva"][aria-hidden="false"]').length).toBe(1);
     expect(root.querySelector('.carousel__count')).toBeNull();
     expect(root.querySelector('.carousel__playback')).toBeNull();

@@ -1,11 +1,12 @@
-﻿<div class="gallery__layout" [class.gallery__layout--detail]="detail()" [class.gallery__layout--thumbnails]="detail() && available().length > 1">
+﻿<div class="gallery__layout" [class.gallery__layout--detail]="detail()" [class.gallery__layout--thumbnails]="detail() && available().length > 1"
+  (pointerenter)="warmUp()" (focusin)="warmUp()" (touchstart)="warmUp()">
   @if (detail() && available().length > 1) {
     <div class="gallery__thumbnails" role="group" [attr.aria-label]="'Seleccionar foto de ' + product().name">
       @for (url of available(); track url) {
         <button #thumbnail type="button" [attr.data-url]="url"
           [attr.aria-label]="'Ver foto ' + (images().indexOf(url) + 1) + ' de ' + product().name"
           [attr.aria-current]="state().current === url ? 'true' : null" (click)="select(url)">
-          <img [src]="url" alt="" loading="lazy" (error)="failed(url)" />
+          <img [src]="smallImage(url)" alt="" loading="lazy" (error)="failed(url)" />
         </button>
       }
     </div>
@@ -15,7 +16,8 @@
     (touchend)="onTouchEnd($event)" (touchcancel)="cancelTouch()">
     @if (state().current; as current) {
       @for (url of [current]; track product().id + url) {
-        <img class="gallery__image" [src]="url" [alt]="product().name" (error)="failed(url)" />
+        <img class="gallery__image" [attr.srcset]="imageSrcset(url)" [attr.sizes]="sizes()" [src]="url"
+          [alt]="product().name" (error)="failed(url)" />
       }
     } @else {
       <span class="gallery__placeholder" role="status">{{ state().pending ? 'Cargando imagen…' : 'Imagen no disponible' }}</span>
@@ -25,7 +27,7 @@
     }
     @if (state().pending; as pending) {
       @for (request of [pending]; track request.token) {
-        <img class="gallery__preload" [src]="request.url" alt="" aria-hidden="true"
+        <img class="gallery__preload" [attr.srcset]="imageSrcset(request.url)" [attr.sizes]="sizes()" [src]="request.url" alt="" aria-hidden="true"
           (load)="loaded(request)" (error)="loadFailed(request)" />
       }
     }

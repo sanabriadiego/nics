@@ -3,29 +3,29 @@
     "id": "store-cartera-multicolor",
     "name": "Cartera multicolor",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor_portada.jpeg",
+    "imageUrl": "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor_portada.jpg",
     "price": 210,
     "stock": 1,
     "description": "Cartera de franjas multicolores con flecos largos y asa amarilla.",
     "galleryImageUrls": [
-      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor2.jpeg",
-      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor3.jpeg",
-      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor4.jpeg",
+      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor2.jpg",
+      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor3.jpg",
+      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor4.jpg",
       "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor5.jpg",
-      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor6.jpeg"
+      "/assets/images/tienda_fisica/cartera_multicolor/cartera_multicolor6.jpg"
     ]
   },
   {
     "id": "store-grecia",
     "name": "Grecia",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/grecia/grecia_portada.png",
+    "imageUrl": "/assets/images/tienda_fisica/grecia/grecia_portada.jpg",
     "price": 210,
     "stock": 1,
     "description": "Cartera de tejido calado con asa combinada y detalles de cadena.",
     "galleryImageUrls": [
-      "/assets/images/tienda_fisica/grecia/grecia2.png",
-      "/assets/images/tienda_fisica/grecia/grecia3.jpeg"
+      "/assets/images/tienda_fisica/grecia/grecia2.jpg",
+      "/assets/images/tienda_fisica/grecia/grecia3.jpg"
     ],
     "measurementGroups": [
       {
@@ -54,16 +54,16 @@
     "id": "store-nerea",
     "name": "Nerea",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/nerea/nerea_portada.png",
+    "imageUrl": "/assets/images/tienda_fisica/nerea/nerea_portada.jpg",
     "price": 190,
     "stock": 1,
     "description": "Cartera de tejido bicolor con asa corta y adornos de inspiración marina.",
     "galleryImageUrls": [
-      "/assets/images/tienda_fisica/nerea/nerea2.jpeg",
-      "/assets/images/tienda_fisica/nerea/nerea3.png",
-      "/assets/images/tienda_fisica/nerea/nerea4.jpeg",
-      "/assets/images/tienda_fisica/nerea/nerea5.png",
-      "/assets/images/tienda_fisica/nerea/nerea6.jpeg"
+      "/assets/images/tienda_fisica/nerea/nerea2.jpg",
+      "/assets/images/tienda_fisica/nerea/nerea3.jpg",
+      "/assets/images/tienda_fisica/nerea/nerea4.jpg",
+      "/assets/images/tienda_fisica/nerea/nerea5.jpg",
+      "/assets/images/tienda_fisica/nerea/nerea6.jpg"
     ],
     "measurementGroups": [
       {
@@ -88,12 +88,12 @@
     "id": "store-paula",
     "name": "Paula",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/paula/paula_portada.png",
+    "imageUrl": "/assets/images/tienda_fisica/paula/paula_portada.jpg",
     "price": 210,
     "stock": 1,
     "description": "Cartera de mano con asas circulares rígidas y tejido en relieve.",
     "galleryImageUrls": [
-      "/assets/images/tienda_fisica/paula/paula2.jpeg"
+      "/assets/images/tienda_fisica/paula/paula2.jpg"
     ],
     "measurementGroups": [
       {
@@ -118,13 +118,13 @@
     "id": "store-serena",
     "name": "Serena",
     "category": "Carteras",
-    "imageUrl": "/assets/images/tienda_fisica/serena/serena_portada.png",
+    "imageUrl": "/assets/images/tienda_fisica/serena/serena_portada.jpg",
     "price": 250,
     "stock": 1,
     "description": "Cartera de mano tipo clutch, de tejido grueso con boquilla, en colores lisos o combinados.",
     "galleryImageUrls": [
-      "/assets/images/tienda_fisica/serena/serena2.png",
-      "/assets/images/tienda_fisica/serena/serena3.jpeg"
+      "/assets/images/tienda_fisica/serena/serena2.jpg",
+      "/assets/images/tienda_fisica/serena/serena3.jpg"
     ],
     "measurementGroups": [
       {

@@ -3,14 +3,14 @@
     "id": "bag-nina",
     "name": "Nina",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/nina/nina_portada.jpeg",
+    "imageUrl": "/assets/images/catalogo/nina/nina_portada.jpg",
     "description": "Cartera de forma curva con tejido texturizado y correa ancha.",
     "price": 210,
     "galleryImageUrls": [
-      "/assets/images/catalogo/nina/nina1.jpeg",
-      "/assets/images/catalogo/nina/nina2.jpeg",
-      "/assets/images/catalogo/nina/nina3.png",
-      "/assets/images/catalogo/nina/nina4.jpeg"
+      "/assets/images/catalogo/nina/nina1.jpg",
+      "/assets/images/catalogo/nina/nina2.jpg",
+      "/assets/images/catalogo/nina/nina3.jpg",
+      "/assets/images/catalogo/nina/nina4.jpg"
     ],
     "measurementGroups": [
       {
@@ -28,15 +28,15 @@
     "id": "bag-grecia",
     "name": "Grecia",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/grecia/grecia_portada.png",
+    "imageUrl": "/assets/images/catalogo/grecia/grecia_portada.jpg",
     "description": "Cartera de tejido calado con asa combinada y detalles de cadena.",
     "price": 210,
     "galleryImageUrls": [
-      "/assets/images/catalogo/grecia/grecia2.png",
-      "/assets/images/catalogo/grecia/grecia3.jpeg",
+      "/assets/images/catalogo/grecia/grecia2.jpg",
+      "/assets/images/catalogo/grecia/grecia3.jpg",
       "/assets/images/catalogo/grecia/grecia4.jpg",
-      "/assets/images/catalogo/grecia/grecia5.jpeg",
-      "/assets/images/catalogo/grecia/grecia6.png"
+      "/assets/images/catalogo/grecia/grecia5.jpg",
+      "/assets/images/catalogo/grecia/grecia6.jpg"
     ],
     "measurementGroups": [
       {
@@ -66,14 +66,14 @@
     "id": "bag-serena",
     "name": "Serena",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/serena/serena_portada.png",
+    "imageUrl": "/assets/images/catalogo/serena/serena_portada.jpg",
     "description": "Cartera de mano tipo clutch, de tejido grueso con boquilla, en colores lisos o combinados.",
     "price": 250,
     "galleryImageUrls": [
-      "/assets/images/catalogo/serena/serena2.jpeg",
-      "/assets/images/catalogo/serena/serena3.jpeg",
-      "/assets/images/catalogo/serena/serena4.png",
-      "/assets/images/catalogo/serena/serena5.png"
+      "/assets/images/catalogo/serena/serena2.jpg",
+      "/assets/images/catalogo/serena/serena3.jpg",
+      "/assets/images/catalogo/serena/serena4.jpg",
+      "/assets/images/catalogo/serena/serena5.jpg"
     ],
     "measurementGroups": [
       {
@@ -99,17 +99,17 @@
     "id": "bag-luisa",
     "name": "Luisa",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/luisa/luisa_portada.png",
+    "imageUrl": "/assets/images/catalogo/luisa/luisa_portada.jpg",
     "description": "Bolso de muñeca con asa anudada y tejido acanalado en hilo brillante.",
     "price": 190,
     "galleryImageUrls": [
-      "/assets/images/catalogo/luisa/luisa2.jpeg",
-      "/assets/images/catalogo/luisa/luisa3.jpeg",
-      "/assets/images/catalogo/luisa/luisa4.jpeg",
-      "/assets/images/catalogo/luisa/luisa5.jpeg",
-      "/assets/images/catalogo/luisa/luisa6.jpeg",
-      "/assets/images/catalogo/luisa/luisa7.jpeg",
-      "/assets/images/catalogo/luisa/luisa8.jpeg"
+      "/assets/images/catalogo/luisa/luisa2.jpg",
+      "/assets/images/catalogo/luisa/luisa3.jpg",
+      "/assets/images/catalogo/luisa/luisa4.jpg",
+      "/assets/images/catalogo/luisa/luisa5.jpg",
+      "/assets/images/catalogo/luisa/luisa6.jpg",
+      "/assets/images/catalogo/luisa/luisa7.jpg",
+      "/assets/images/catalogo/luisa/luisa8.jpg"
     ],
     "measurementGroups": [
       {
@@ -127,17 +127,17 @@
     "id": "bag-nerea",
     "name": "Nerea",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/nerea/nerea_portada.png",
+    "imageUrl": "/assets/images/catalogo/nerea/nerea_portada.jpg",
     "description": "Cartera de tejido bicolor con asa corta y adornos de inspiración marina.",
     "price": 190,
     "galleryImageUrls": [
-      "/assets/images/catalogo/nerea/nerea2.jpeg",
-      "/assets/images/catalogo/nerea/nerea3.png",
-      "/assets/images/catalogo/nerea/nerea4.png",
-      "/assets/images/catalogo/nerea/nerea5.jpeg",
-      "/assets/images/catalogo/nerea/nerea6.png",
-      "/assets/images/catalogo/nerea/nerea7.jpeg",
-      "/assets/images/catalogo/nerea/nerea8.jpeg"
+      "/assets/images/catalogo/nerea/nerea2.jpg",
+      "/assets/images/catalogo/nerea/nerea3.jpg",
+      "/assets/images/catalogo/nerea/nerea4.jpg",
+      "/assets/images/catalogo/nerea/nerea5.jpg",
+      "/assets/images/catalogo/nerea/nerea6.jpg",
+      "/assets/images/catalogo/nerea/nerea7.jpg",
+      "/assets/images/catalogo/nerea/nerea8.jpg"
     ],
     "measurementGroups": [
       {
@@ -162,13 +162,13 @@
     "id": "bag-paula",
     "name": "Paula",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/paula/paula_portada.jpeg",
+    "imageUrl": "/assets/images/catalogo/paula/paula_portada.jpg",
     "description": "Cartera de mano con asas circulares rígidas y tejido en relieve.",
     "price": 210,
     "galleryImageUrls": [
-      "/assets/images/catalogo/paula/paula1.jpeg",
-      "/assets/images/catalogo/paula/paula2.jpeg",
-      "/assets/images/catalogo/paula/paula3.jpeg"
+      "/assets/images/catalogo/paula/paula1.jpg",
+      "/assets/images/catalogo/paula/paula2.jpg",
+      "/assets/images/catalogo/paula/paula3.jpg"
     ],
     "measurementGroups": [
       {
@@ -197,14 +197,14 @@
     "category": "Carteras",
     "material": "Trapillo",
     "stock": 5,
-    "imageUrl": "/assets/images/catalogo/petunia/petunia_portada.png",
+    "imageUrl": "/assets/images/catalogo/petunia/petunia_portada.jpg",
     "galleryImageUrls": [
-      "/assets/images/catalogo/petunia/petunia2.png",
-      "/assets/images/catalogo/petunia/petunia3.png",
-      "/assets/images/catalogo/petunia/petunia4.png",
-      "/assets/images/catalogo/petunia/petunia5.jpeg",
-      "/assets/images/catalogo/petunia/petunia6.jpeg",
-      "/assets/images/catalogo/petunia/petunia7.jpeg"
+      "/assets/images/catalogo/petunia/petunia2.jpg",
+      "/assets/images/catalogo/petunia/petunia3.jpg",
+      "/assets/images/catalogo/petunia/petunia4.jpg",
+      "/assets/images/catalogo/petunia/petunia5.jpg",
+      "/assets/images/catalogo/petunia/petunia6.jpg",
+      "/assets/images/catalogo/petunia/petunia7.jpg"
     ],
     "measurementGroups": [
       {
@@ -229,14 +229,14 @@
     "id": "bag-sara",
     "name": "Sara",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/sara/sara_portada.png",
+    "imageUrl": "/assets/images/catalogo/sara/sara_portada.jpg",
     "description": "Cartera de hombro de tejido trenzado acolchado, con perlas y lazo.",
     "price": 250,
     "galleryImageUrls": [
-      "/assets/images/catalogo/sara/sara2.jpeg",
-      "/assets/images/catalogo/sara/sara3.jpeg",
-      "/assets/images/catalogo/sara/sara4.png",
-      "/assets/images/catalogo/sara/sara5.png"
+      "/assets/images/catalogo/sara/sara2.jpg",
+      "/assets/images/catalogo/sara/sara3.jpg",
+      "/assets/images/catalogo/sara/sara4.jpg",
+      "/assets/images/catalogo/sara/sara5.jpg"
     ],
     "measurementGroups": [
       {
@@ -265,11 +265,11 @@
     "category": "Carteras",
     "material": "Trapillo",
     "stock": 3,
-    "imageUrl": "/assets/images/catalogo/valentine/valentine_portada.jpeg",
+    "imageUrl": "/assets/images/catalogo/valentine/valentine_portada.jpg",
     "galleryImageUrls": [
-      "/assets/images/catalogo/valentine/valentine2.png",
-      "/assets/images/catalogo/valentine/valentine3.png",
-      "/assets/images/catalogo/valentine/valentine4.jpeg"
+      "/assets/images/catalogo/valentine/valentine2.jpg",
+      "/assets/images/catalogo/valentine/valentine3.jpg",
+      "/assets/images/catalogo/valentine/valentine4.jpg"
     ],
     "measurementGroups": [
       {
@@ -298,27 +298,27 @@
     "id": "bag-valentine-kids",
     "name": "Valentine Kids",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/valentine_kids/valentine_kids_portada.png",
+    "imageUrl": "/assets/images/catalogo/valentine_kids/valentine_kids_portada.jpg",
     "description": "Versión infantil de Valentine: cartera en forma de corazón con correa corta.",
     "price": 130,
     "galleryImageUrls": [
-      "/assets/images/catalogo/valentine_kids/valentine_kids2.png",
-      "/assets/images/catalogo/valentine_kids/valentine_kids3.png",
-      "/assets/images/catalogo/valentine_kids/valentine_kids4.jpeg",
-      "/assets/images/catalogo/valentine_kids/valentine_kids5.jpeg"
+      "/assets/images/catalogo/valentine_kids/valentine_kids2.jpg",
+      "/assets/images/catalogo/valentine_kids/valentine_kids3.jpg",
+      "/assets/images/catalogo/valentine_kids/valentine_kids4.jpg",
+      "/assets/images/catalogo/valentine_kids/valentine_kids5.jpg"
     ]
   },
   {
     "id": "bag-vicky",
     "name": "Vicky",
     "category": "Carteras",
-    "imageUrl": "/assets/images/catalogo/vicky/vicky_portada.png",
+    "imageUrl": "/assets/images/catalogo/vicky/vicky_portada.jpg",
     "description": "Cartera de tejido calado con solapa y asa larga.",
     "price": 200,
     "galleryImageUrls": [
-      "/assets/images/catalogo/vicky/vicky2.png",
-      "/assets/images/catalogo/vicky/vicky3.jpeg",
-      "/assets/images/catalogo/vicky/vicky4.png"
+      "/assets/images/catalogo/vicky/vicky2.jpg",
+      "/assets/images/catalogo/vicky/vicky3.jpg",
+      "/assets/images/catalogo/vicky/vicky4.jpg"
     ],
     "measurementGroups": [
       {
@@ -335,25 +335,25 @@
     "id": "accessory-organizadores",
     "name": "Organizadores",
     "category": "Accesorios",
-    "imageUrl": "/assets/images/catalogo/accesorios/organizadores_portada.jpeg",
+    "imageUrl": "/assets/images/catalogo/accesorios/organizadores_portada.jpg",
     "description": "Organizadores tejidos en forma de corazón para ordenar pequeños objetos.",
     "price": 110,
     "galleryImageUrls": [
-      "/assets/images/catalogo/accesorios/organizadores1.jpeg",
-      "/assets/images/catalogo/accesorios/organizadores2.jpeg"
+      "/assets/images/catalogo/accesorios/organizadores1.jpg",
+      "/assets/images/catalogo/accesorios/organizadores2.jpg"
     ]
   },
   {
     "id": "accessory-portalentes",
     "name": "Portalentes",
     "category": "Accesorios",
-    "imageUrl": "/assets/images/catalogo/accesorios/portalentes_portada.jpeg",
+    "imageUrl": "/assets/images/catalogo/accesorios/portalentes_portada.jpg",
     "description": "Estuche tejido para gafas con solapa y detalle de cadena.",
     "price": 60,
     "galleryImageUrls": [
-      "/assets/images/catalogo/accesorios/portalentes1.png",
-      "/assets/images/catalogo/accesorios/portalentes2.png",
-      "/assets/images/catalogo/accesorios/portalentes3.png"
+      "/assets/images/catalogo/accesorios/portalentes1.jpg",
+      "/assets/images/catalogo/accesorios/portalentes2.jpg",
+      "/assets/images/catalogo/accesorios/portalentes3.jpg"
     ]
   }
 ]
