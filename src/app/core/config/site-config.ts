@@ -31,7 +31,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   tagline: 'Carteras tejidas a mano',
   description: 'NICS es un atelier que diseña y elabora carteras y accesorios tejidos a mano en Santa Cruz, Bolivia.',
   siteUrl: null,
-  defaultShareImage: '/assets/images/hero/hero1.jpeg',
+  defaultShareImage: '/assets/images/hero/hero1.jpg',
   whatsapp: { number: '59175631801', display: '+591 75631801' },
   instagram: { handle: 'nics.bo', url: 'https://www.instagram.com/nics.bo/' },
   location: 'Santa Cruz, Bolivia',

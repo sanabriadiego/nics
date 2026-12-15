@@ -1,6 +1,7 @@
-import { Component, afterRenderEffect, computed, ElementRef, inject, input, linkedSignal, viewChildren } from '@angular/core';
+import { Component, afterRenderEffect, computed, ElementRef, inject, input, linkedSignal, signal, viewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 import { Product } from '../../domain/product.model';
+import { imageSrcset, smallImage } from '../image-variants';
 
 @Component({
   selector: 'app-product-gallery',
@@ -26,9 +27,29 @@ export class ProductGalleryComponent {
   }));
   readonly available = computed(() => this.images().filter(url => !this.state().failed.includes(url)));
   private touchStart: { x: number; y: number } | null = null;
+  readonly smallImage = smallImage;
+  readonly imageSrcset = imageSrcset;
+  /** Ancho con el que se muestra la foto, para que el navegador elija entre la versión pequeña y la grande. */
+  readonly sizes = computed(() => this.detail()
+    ? '(max-width: 820px) 100vw, 600px'
+    : '(min-width: 60rem) 300px, (min-width: 44rem) 33vw, 50vw');
+  /**
+   * Si ya conviene descargar la foto anterior y la siguiente. En la ficha, desde el inicio; en las
+   * tarjetas, cuando alguien se acerca a la galería, para no descargar fotos que nadie va a ver.
+   */
+  private readonly warm = signal(false);
+  private readonly preloaded = new Map<string, HTMLImageElement>();
 
 
   constructor() {
+    // afterRenderEffect solo corre en el navegador, así que el prerender no descarga nada.
+    afterRenderEffect(() => {
+      if (!this.detail() && !this.warm()) return;
+      const images = this.available(), current = this.state().pending?.url ?? this.state().current;
+      const index = current ? images.indexOf(current) : -1;
+      if (index < 0 || images.length < 2) return;
+      for (const step of [1, -1]) this.preload(images[(index + step + images.length) % images.length]);
+    });
     afterRenderEffect(() => {
       const current = this.state().current;
       const button = this.thumbnails().find(ref => ref.nativeElement.dataset['url'] === current)?.nativeElement;
@@ -40,6 +61,18 @@ export class ProductGalleryComponent {
       if (rect.top < parent.top) strip.scrollTop -= parent.top - rect.top;
       else if (rect.bottom > parent.bottom) strip.scrollTop += rect.bottom - parent.bottom;
     });
+  }
+  /** Marca la galería como «a punto de usarse» (puntero encima, foco o toque). */
+  warmUp(): void {
+    this.warm.set(true);
+  }
+  private preload(url: string): void {
+    if (this.preloaded.has(url)) return;
+    const image = new Image();
+    image.sizes = this.sizes();
+    image.srcset = this.imageSrcset(url) ?? '';
+    image.src = url;
+    this.preloaded.set(url, image);
   }
   select(url: string): void {
     if (!this.available().includes(url)) return;

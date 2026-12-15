@@ -4,6 +4,18 @@
 
 - Ophelia: 280 Bs. Incorporar al catálogo cuando estén disponibles sus imágenes de portada y vista alternativa.
 
+## Fotos
+
+Las fotos originales (tal como salen de la cámara o del editor) van en `images-src/`, con la misma
+carpeta que tendrán en el sitio, por ejemplo `images-src/catalogo/grecia/grecia2.png`. El script
+`npm run images` genera en `public/assets/images/` dos versiones livianas de cada una:
+`grecia2.jpg` (hasta 1200 px) y `grecia2-sm.jpg` (hasta 480 px). Corre solo antes de
+`npm start` y `npm run build`, y únicamente procesa las fotos nuevas o modificadas.
+
+En `products.json` y `physical-store-products.json` se escribe siempre la versión `.jpg`
+grande (`/assets/images/catalogo/grecia/grecia2.jpg`); la pequeña la usa el sitio por su cuenta.
+Sube a git tanto los originales como las versiones generadas.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
 
 ## Development server

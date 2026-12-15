@@ -1,4 +1,5 @@
 import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
+import { imageSrcset } from '../../../../shared/ui/image-variants';
 
 @Component({
   selector: 'app-hero-carousel',
@@ -7,13 +8,17 @@ import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 })
 export class HeroCarousel implements OnDestroy {
   readonly slides = [
-    { src: '/assets/images/hero/hero1.jpeg', alt: 'Cartera negra NICS con flecos, llevada al hombro al atardecer' },
-    { src: '/assets/images/hero/hero2.jpeg', alt: 'Cartera marrón NICS de tejido calado sobre una mesa en el jardín' },
-    { src: '/assets/images/hero/hero3.jpg', alt: 'Cartera verde azulada NICS con cordones y cuentas claras, llevada al hombro' },
-    { src: '/assets/images/hero/hero4.jpeg', alt: 'Cartera roja NICS en forma de corazón, combinada con un suéter rojo' },
-    { src: '/assets/images/hero/hero5.jpg', alt: 'Cartera amarilla NICS con asas redondas y flecos' },
-    { src: '/assets/images/hero/hero6.jpeg', alt: 'Cartera NICS rosa y roja con asa corta y flecos sobre un cojín claro' },
+    { src: '/assets/images/hero/hero1.jpg', alt: 'Cartera Sara celeste con perlas, llevada en el brazo con una blusa café de lazos' },
+    { src: '/assets/images/hero/hero2.jpg', alt: 'Bolso Luisa dorado con asa anudada, llevado en la muñeca sobre un vestido verde' },
+    { src: '/assets/images/hero/hero3.jpg', alt: 'Cartera Grecia café de tejido calado, llevada al hombro con un abrigo claro' },
+    { src: '/assets/images/hero/hero4.jpg', alt: 'Cartera Paula naranja con asas redondas, sostenida en la mano junto a una escalera' },
+    { src: '/assets/images/hero/hero5.jpg', alt: 'Cartera NICS de franjas multicolores con flecos y asa amarilla, llevada al hombro' },
+    { src: '/assets/images/hero/hero6.jpg', alt: 'Bolso Luisa color vino con asa anudada, sostenido sobre un vestido verde' },
+    { src: '/assets/images/hero/hero7.jpg', alt: 'Cartera Petunia roja con flecos, llevada al hombro' },
+    { src: '/assets/images/hero/hero8.jpg', alt: 'Cartera Nerea verde pistacho con conchitas, sostenida con las dos manos' },
+    { src: '/assets/images/hero/hero9.jpg', alt: 'Cartera Nerea verde con conchitas, sostenida con las dos manos' },
   ];
+  readonly imageSrcset = imageSrcset;
   readonly activeIndex = signal(0);
   private timer?: ReturnType<typeof setInterval>;
   private touchStart: { x: number; y: number } | null = null;

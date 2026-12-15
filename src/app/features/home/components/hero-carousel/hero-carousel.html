@@ -6,7 +6,8 @@
       <div class="carousel__slide" [class.carousel__slide--active]="activeIndex() === i"
         role="group" aria-roledescription="diapositiva" [attr.aria-label]="(i + 1) + ' de ' + slides.length"
         [attr.aria-hidden]="activeIndex() !== i">
-        <img [src]="slide.src" [alt]="slide.alt" width="900" height="1200"
+        <img [attr.srcset]="imageSrcset(slide.src)" sizes="(max-width: 960px) 100vw, 50vw" [src]="slide.src"
+          [alt]="slide.alt" width="900" height="1200"
           [attr.loading]="i === 0 ? 'eager' : 'lazy'"
           [attr.fetchpriority]="i === 0 ? 'high' : 'auto'" draggable="false" />
       </div>
