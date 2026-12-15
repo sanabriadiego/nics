@@ -8,7 +8,6 @@ import { ProductRepository } from '../../../../shared/domain/product.repository'
 import { Product } from '../../../../shared/domain/product.model';
 import { ProductCardComponent } from '../../../../shared/ui/product-card/product-card';
 import { HOME_CONTENT } from './home-content';
-import { imageSrcset } from '../../../../shared/ui/image-variants';
 
 /** Cantidad de carteras que se muestran en «Favoritas». */
 const FEATURED_COUNT = 4;
@@ -30,7 +29,6 @@ export class HomePage {
   private readonly productRepository = inject(ProductRepository);
   readonly paths = APP_PATHS;
   readonly content = HOME_CONTENT;
-  readonly imageSrcset = imageSrcset;
   readonly instagramUrl = this.site.instagram.url;
   readonly whatsappLink = whatsappUrl(this.site.whatsapp.number, HOME_CONTENT.cta.whatsappMessage);
 
